@@ -3,10 +3,9 @@
 
 Generates committed decompressed graphics assets for ProcScr_GameEarlyStartUI
 (src/opanim-healthsafetyscreen.c):
-  - default modern framework: graphics/op_anim/expansion/StartInfoScreen*
-  - Restoration of Grado:     graphics/op_anim/grado/StartInfoScreen*
+  - default starter template: graphics/op_anim/expansion/StartInfoScreen*
 
-Both screens strictly satisfy the GBA PPU / PrepareHealthAndSafetyScreen contract:
+The screen strictly satisfies the GBA PPU / PrepareHealthAndSafetyScreen contract:
   * 240x160 (30x20 tiles) BG1 (main info) and BG0 (pulsing bottom prompt)
   * Shared 4bpp tileset strictly below 768 tiles (VRAM 0x0000..0x5FFF before BG0 map @ 0x6000)
   * Tile 0 reserved as all-transparent (index 0) for BG0 transparent areas
@@ -980,24 +979,6 @@ def _draw_info_badge(canvas: list[list[int]], x0: int, y0: int, border: int, fil
                 canvas[y0 + ry][x0 + rx] = fill
 
 
-def _draw_diamond_emblem(canvas: list[list[int]], cx: int, cy: int, outer: int, inner: int) -> None:
-    """Draw a crisp 9x9 regal diamond emblem."""
-    for dy in range(-4, 5):
-        for dx in range(-4, 5):
-            dist = abs(dx) + abs(dy)
-            if dist <= 4:
-                canvas[cy + dy][cx + dx] = outer if dist >= 3 else inner
-
-
-def _draw_bullet(canvas: list[list[int]], x: int, y: int, color: int, core: int) -> None:
-    """Draw a crisp 5x5 diamond bullet aligned to a 7px body-text line."""
-    for dy in range(-2, 3):
-        for dx in range(-2, 3):
-            dist = abs(dx) + abs(dy)
-            if dist <= 2:
-                canvas[y + dy][x + dx] = core if dist == 0 else color
-
-
 # ---------------------------------------------------------------------------
 # Palette & screen specifications
 # ---------------------------------------------------------------------------
@@ -1008,7 +989,7 @@ DEFAULT_PALETTE: list[tuple[int, int, int]] = [
     (24, 24, 32),     # 2: crisp near-black body text
     (72, 80, 96),     # 3: medium-dark slate (secondary labels + BG0 pulsing prompt)
     (200, 208, 224),  # 4: subtle rule / divider
-    (16, 48, 104),    # 5: deep royal navy (header + framework emphasis)
+    (16, 48, 104),    # 5: deep royal navy (header + template emphasis)
     (40, 88, 168),    # 6: royal steel blue (info badge border / accent)
     (232, 240, 248),  # 7: pale ice tint (header / badge fill)
     (144, 176, 224),  # 8: link pill border
@@ -1016,25 +997,6 @@ DEFAULT_PALETTE: list[tuple[int, int, int]] = [
     (232, 240, 248),  # 10: link pill background fill
     (88, 136, 208),   # 11: light accent blue
     (128, 136, 152),  # 12: muted caption gray
-    (248, 248, 248),  # 13: reserved white
-    (248, 248, 248),  # 14: reserved white
-    (248, 248, 248),  # 15: reserved white
-]
-
-GRADO_PALETTE: list[tuple[int, int, int]] = [
-    (0, 0, 0),        # 0: transparent key (BG0 only; never drawn on BG1)
-    (248, 248, 248),  # 1: pure GBA white (31,31,31 -> 248 in RGB555)
-    (24, 24, 32),     # 2: crisp near-black body text
-    (72, 80, 96),     # 3: medium-dark slate (secondary labels + BG0 pulsing prompt)
-    (224, 200, 192),  # 4: subtle warm rule / divider
-    (120, 24, 40),    # 5: deep Grado imperial crimson (header + emphasis)
-    (168, 40, 56),    # 6: regal crimson (emblem outer / bullets)
-    (248, 240, 232),  # 7: pale warm ivory tint
-    (144, 176, 224),  # 8: link pill border (cool blue contrast)
-    (16, 56, 144),    # 9: crisp royal link blue
-    (232, 240, 248),  # 10: link pill background fill
-    (192, 144, 48),   # 11: antique Grado gold (emblem inner / accent)
-    (120, 96, 96),    # 12: warm muted accent
     (248, 248, 248),  # 13: reserved white
     (248, 248, 248),  # 14: reserved white
     (248, 248, 248),  # 15: reserved white
@@ -1053,11 +1015,6 @@ VARIANTS: dict[str, ScreenVariant] = {
         name="expansion",
         out_dir=ROOT / "graphics/op_anim/expansion",
         palette=DEFAULT_PALETTE,
-    ),
-    "grado": ScreenVariant(
-        name="grado",
-        out_dir=ROOT / "graphics/op_anim/grado",
-        palette=GRADO_PALETTE,
     ),
 }
 
@@ -1078,7 +1035,7 @@ def _render_bg0_prompt() -> list[list[int]]:
 
 
 def render_expansion_layers() -> tuple[list[list[int]], list[list[int]]]:
-    """Render default modern framework start-game info screen (BG1, BG0)."""
+    """Render default starter template start-game info screen (BG1, BG0)."""
     bg1 = [[1] * SCREEN_W for _ in range(SCREEN_H)]
 
     # Subtle tinted top header band
@@ -1094,9 +1051,9 @@ def render_expansion_layers() -> tuple[list[list[int]], list[list[int]]]:
     _draw_text(bg1, start_x + 17, 8, title, color=5, font=TITLE_FONT, tracking=1)
 
     # Core statement (generous breathing room, unmistakable readability)
-    _draw_centered_text(bg1, 41, "This is a fan project built on the", color=2)
-    _draw_centered_text(bg1, 54, "laqieer/fireemblem8-expansion", color=5)
-    _draw_centered_text(bg1, 67, "framework.", color=2)
+    _draw_centered_text(bg1, 41, "This is a fan project built with the", color=2)
+    _draw_centered_text(bg1, 54, "laqieer/fireemblem8-starter", color=5)
+    _draw_centered_text(bg1, 67, "template.", color=2)
 
     # Subtle mid separator
     _fill_rect(bg1, 32, 82, SCREEN_W - 32, 83, 4)
@@ -1104,47 +1061,7 @@ def render_expansion_layers() -> tuple[list[list[int]], list[list[int]]]:
     # Repository link callout
     _draw_centered_text(bg1, 90, "Project Repository", color=3)
     _draw_frame_box(bg1, 8, 102, SCREEN_W - 8, 121, fill=10, border=8, corner_bg=1)
-    _draw_centered_text(bg1, 108, "github.com/laqieer/fireemblem8-expansion", color=9)
-
-    bg0 = _render_bg0_prompt()
-    return bg1, bg0
-
-
-def render_grado_layers() -> tuple[list[list[int]], list[list[int]]]:
-    """Render Restoration of Grado example project start-game info screen (BG1, BG0)."""
-    bg1 = [[1] * SCREEN_W for _ in range(SCREEN_H)]
-
-    # Regal tinted top header band
-    _fill_rect(bg1, 0, 0, SCREEN_W, 22, 7)
-    _fill_rect(bg1, 0, 22, SCREEN_W, 23, 6)
-    _fill_rect(bg1, 0, 23, SCREEN_W, 24, 11)
-
-    title = "RESTORATION OF GRADO"
-    title_w = _measure_text(title, TITLE_FONT, tracking=1)
-    tx = (SCREEN_W - title_w) // 2
-    _draw_text(bg1, tx, 7, title, color=5, font=TITLE_FONT, tracking=1)
-    _draw_diamond_emblem(bg1, tx - 11, 11, outer=6, inner=11)
-    _draw_diamond_emblem(bg1, tx + title_w + 10, 11, outer=6, inner=11)
-
-    # Bundled example project statement
-    _draw_centered_text(bg1, 29, "Bundled example project of the", color=2)
-    _draw_centered_text(bg1, 39, "laqieer/fireemblem8-expansion framework.", color=5)
-
-    # Thin divider separating identity from player reminders
-    _fill_rect(bg1, 14, 50, SCREEN_W - 14, 51, 4)
-
-    # Player reminders: trilingual wiki + GitHub Issues & Discussions
-    _draw_bullet(bg1, 20, 59, color=6, core=11)
-    _draw_text(bg1, 28, 56, "Trilingual player walkthrough &", color=2)
-    _draw_text(bg1, 28, 66, "game-data wiki (EN / JA / ZH-Hans)", color=3)
-
-    _draw_bullet(bg1, 20, 83, color=6, core=11)
-    _draw_text(bg1, 28, 80, "Bug reports & feedback via", color=2)
-    _draw_text(bg1, 28, 90, "GitHub Issues & Discussions", color=3)
-
-    # Repository link callout box
-    _draw_frame_box(bg1, 8, 103, SCREEN_W - 8, 122, fill=10, border=8, corner_bg=1)
-    _draw_centered_text(bg1, 109, "github.com/laqieer/fireemblem8-expansion", color=9)
+    _draw_centered_text(bg1, 108, "github.com/laqieer/fireemblem8-starter", color=9)
 
     bg0 = _render_bg0_prompt()
     return bg1, bg0
@@ -1245,8 +1162,6 @@ def render_variant(name: str) -> tuple[Image.Image, str, bytes, bytes, list[list
     variant = VARIANTS[name]
     if name == "expansion":
         bg1, bg0 = render_expansion_layers()
-    elif name == "grado":
-        bg1, bg0 = render_grado_layers()
     else:
         raise KeyError(name)
     img, pal_text, bg0_tsa, bg1_tsa = encode_screen_assets(bg1, bg0, variant.palette)
