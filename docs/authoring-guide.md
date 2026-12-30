@@ -2,6 +2,8 @@
 
 This guide covers the everyday workflow for turning `fireemblem8-starter` into your own GBA Fire Emblem project.
 
+For extended reference guides (all `config.mk` feature flags, asset manifests, localization catalogs, mechanics hooks, GDB debugging, and SRAM save tools), see the **[Project Wiki](https://github.com/laqieer/fireemblem8-starter/wiki)**.
+
 ## 1. Project Identity & Configuration (`config.mk`)
 
 Edit `config.mk` to configure your project before sharing test builds:

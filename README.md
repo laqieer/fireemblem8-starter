@@ -8,6 +8,8 @@
 
 A lightweight, ready-to-build **Fire Emblem 8 (GBA)** game project template derived from [`laqieer/fireemblem8-expansion`](https://github.com/laqieer/fireemblem8-expansion). Built with modern `arm-none-eabi` GCC (AAPCS) — no original ROM, no legacy `agbcc` compiler, no Git submodules, and no framework test matrix required.
 
+📚 **[Project Wiki](https://github.com/laqieer/fireemblem8-starter/wiki)** ([简体中文](https://github.com/laqieer/fireemblem8-starter/wiki/Home-ZH) · [日本語](https://github.com/laqieer/fireemblem8-starter/wiki/Home-JA)) — complete guides for [getting started & build targets](https://github.com/laqieer/fireemblem8-starter/wiki/Getting-Started), [`config.mk` & feature flags](https://github.com/laqieer/fireemblem8-starter/wiki/Configuration-Reference), [starter chapter & events](https://github.com/laqieer/fireemblem8-starter/wiki/Starter-Chapter-and-Events), [game data & assets](https://github.com/laqieer/fireemblem8-starter/wiki/Game-Data-and-Assets), [text & localization](https://github.com/laqieer/fireemblem8-starter/wiki/Text-and-Localization), [engine extensions](https://github.com/laqieer/fireemblem8-starter/wiki/Extending-Engine-Code), and [debugging & distribution](https://github.com/laqieer/fireemblem8-starter/wiki/Debugging-Testing-and-Distribution).
+
 ## Quick Start
 
 1. Click **Use this template → Create a new repository** on GitHub, then clone your repository:
@@ -37,7 +39,7 @@ A lightweight, ready-to-build **Fire Emblem 8 (GBA)** game project template deri
 
 ## Where to Edit Your Game
 
-See [`docs/authoring-guide.md`](docs/authoring-guide.md) for the complete walkthrough.
+See [`docs/authoring-guide.md`](docs/authoring-guide.md) or the **[Project Wiki](https://github.com/laqieer/fireemblem8-starter/wiki)** for the complete walkthrough.
 
 - **Project identity, ROM size, locales & features:** `config.mk`
 - **Starter chapter (1 playable map, 3 allies, 3 enemies, defeat-boss victory):**

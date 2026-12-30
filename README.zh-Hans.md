@@ -8,6 +8,8 @@
 
 面向游戏作者的轻量 **Fire Emblem 8 (GBA)** 独立项目模板，基于 [`laqieer/fireemblem8-expansion`](https://github.com/laqieer/fireemblem8-expansion) 提取。采用现代 `arm-none-eabi` GCC（AAPCS）构建——无需原版 ROM、无需旧版 `agbcc` 编译器、无需 Git 子模块，也无需等待框架全矩阵 CI。
 
+📚 **[项目 Wiki](https://github.com/laqieer/fireemblem8-starter/wiki/Home-ZH)**（[English](https://github.com/laqieer/fireemblem8-starter/wiki) · [日本語](https://github.com/laqieer/fireemblem8-starter/wiki/Home-JA)）— 涵盖[入门与构建系统](https://github.com/laqieer/fireemblem8-starter/wiki/Getting-Started)、[`config.mk` 配置与功能开关](https://github.com/laqieer/fireemblem8-starter/wiki/Configuration-Reference)、[起始章节与事件地图](https://github.com/laqieer/fireemblem8-starter/wiki/Starter-Chapter-and-Events)、[游戏数据与资产清单](https://github.com/laqieer/fireemblem8-starter/wiki/Game-Data-and-Assets)、[文本与多语言](https://github.com/laqieer/fireemblem8-starter/wiki/Text-and-Localization)、[引擎扩展与机制钩子](https://github.com/laqieer/fireemblem8-starter/wiki/Extending-Engine-Code)以及[调试、存档与补丁发布](https://github.com/laqieer/fireemblem8-starter/wiki/Debugging-Testing-and-Distribution)的完整指南。
+
 ## 快速开始
 
 1. 点击 GitHub 页面上的 **Use this template → Create a new repository** 创建你自己的项目仓库，然后克隆：
@@ -37,7 +39,7 @@
 
 ## 从哪里开始修改你的游戏
 
-详细指南见 [`docs/authoring-guide.md`](docs/authoring-guide.md)。
+详细指南见 [`docs/authoring-guide.md`](docs/authoring-guide.md) 或 **[项目 Wiki](https://github.com/laqieer/fireemblem8-starter/wiki/Home-ZH)**。
 
 - **项目身份、ROM 容量、语言与功能开关：** `config.mk`
 - **最小可玩起始章（1 张地图、3 名我方、3 名敌方、击破敌将胜利）：**

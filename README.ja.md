@@ -8,6 +8,8 @@
 
 ゲーム制作者向けの軽量な **Fire Emblem 8 (GBA)** テンプレートリポジトリです。[`laqieer/fireemblem8-expansion`](https://github.com/laqieer/fireemblem8-expansion) から抽出されており、モダンな `arm-none-eabi` GCC（AAPCS）でビルドできます。原版 ROM・旧 `agbcc`・Git サブモジュール・フレームワーク用全構成 CI は不要です。
 
+📚 **[プロジェクト Wiki](https://github.com/laqieer/fireemblem8-starter/wiki/Home-JA)**（[English](https://github.com/laqieer/fireemblem8-starter/wiki) · [简体中文](https://github.com/laqieer/fireemblem8-starter/wiki/Home-ZH)）— [入門とビルドシステム](https://github.com/laqieer/fireemblem8-starter/wiki/Getting-Started)・[`config.mk` 設定と機能フラグ](https://github.com/laqieer/fireemblem8-starter/wiki/Configuration-Reference)・[スターター章とイベント／マップ](https://github.com/laqieer/fireemblem8-starter/wiki/Starter-Chapter-and-Events)・[ゲームデータとアセット](https://github.com/laqieer/fireemblem8-starter/wiki/Game-Data-and-Assets)・[テキストと多言語対応](https://github.com/laqieer/fireemblem8-starter/wiki/Text-and-Localization)・[エンジン拡張](https://github.com/laqieer/fireemblem8-starter/wiki/Extending-Engine-Code)・[デバッグとパッチ配布](https://github.com/laqieer/fireemblem8-starter/wiki/Debugging-Testing-and-Distribution)の詳細ガイドをまとめています。
+
 ## クイックスタート
 
 1. GitHub 上で **Use this template → Create a new repository** をクリックし、作成したリポジトリをクローンします：
@@ -37,7 +39,7 @@
 
 ## ゲーム内容を編集する場所
 
-詳細は [`docs/authoring-guide.md`](docs/authoring-guide.md) を参照してください。
+詳細は [`docs/authoring-guide.md`](docs/authoring-guide.md) または **[プロジェクト Wiki](https://github.com/laqieer/fireemblem8-starter/wiki/Home-JA)** を参照してください。
 
 - **ROM 識別情報・容量・言語・機能フラグ：** `config.mk`
 - **最小プレイ可能スターター章（1 マップ・味方 3 体・敵 3 体・敵将撃破で勝利）：**
