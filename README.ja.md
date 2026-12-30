@@ -4,6 +4,8 @@
 
 [![Build](https://github.com/laqieer/fireemblem8-starter/actions/workflows/build.yml/badge.svg)](https://github.com/laqieer/fireemblem8-starter/actions/workflows/build.yml)
 
+![Fire Emblem 8 Starter Template — 軽量なモダン GCC/AAPCS GBA ゲームテンプレート](preview/social-preview.png)
+
 ゲーム制作者向けの軽量な **Fire Emblem 8 (GBA)** テンプレートリポジトリです。[`laqieer/fireemblem8-expansion`](https://github.com/laqieer/fireemblem8-expansion) から抽出されており、モダンな `arm-none-eabi` GCC（AAPCS）でビルドできます。原版 ROM・旧 `agbcc`・Git サブモジュール・フレームワーク用全構成 CI は不要です。
 
 ## クイックスタート

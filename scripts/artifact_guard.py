@@ -188,6 +188,8 @@ def _is_allowed_source_asset(path, lower_path, filename, ext, portrait_sources):
         )
     if lower_path.startswith("graphics/") and ext in GRAPHICS_SOURCE_EXTENSIONS:
         return True
+    if lower_path.startswith("preview/") and ext == ".png":
+        return True
     if lower_path.startswith("sound/") and ext in SOUND_SOURCE_EXTENSIONS:
         return True
     return False

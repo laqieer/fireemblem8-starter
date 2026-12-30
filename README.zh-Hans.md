@@ -4,6 +4,8 @@
 
 [![Build](https://github.com/laqieer/fireemblem8-starter/actions/workflows/build.yml/badge.svg)](https://github.com/laqieer/fireemblem8-starter/actions/workflows/build.yml)
 
+![Fire Emblem 8 Starter Template — 轻量现代 GCC/AAPCS GBA 游戏项目模板](preview/social-preview.png)
+
 面向游戏作者的轻量 **Fire Emblem 8 (GBA)** 独立项目模板，基于 [`laqieer/fireemblem8-expansion`](https://github.com/laqieer/fireemblem8-expansion) 提取。采用现代 `arm-none-eabi` GCC（AAPCS）构建——无需原版 ROM、无需旧版 `agbcc` 编译器、无需 Git 子模块，也无需等待框架全矩阵 CI。
 
 ## 快速开始

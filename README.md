@@ -4,6 +4,8 @@
 
 [![Build](https://github.com/laqieer/fireemblem8-starter/actions/workflows/build.yml/badge.svg)](https://github.com/laqieer/fireemblem8-starter/actions/workflows/build.yml)
 
+![Fire Emblem 8 Starter Template — Lightweight GCC/AAPCS GBA Game Project](preview/social-preview.png)
+
 A lightweight, ready-to-build **Fire Emblem 8 (GBA)** game project template derived from [`laqieer/fireemblem8-expansion`](https://github.com/laqieer/fireemblem8-expansion). Built with modern `arm-none-eabi` GCC (AAPCS) — no original ROM, no legacy `agbcc` compiler, no Git submodules, and no framework test matrix required.
 
 ## Quick Start
