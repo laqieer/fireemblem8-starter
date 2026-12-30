@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "locale": "de",
+  "strings": {
+    "MSG_STARTER_CHAPTER_TITLE": "Prolog: Erste Schritte[X]",
+    "MSG_STARTER_OBJ_SHORT": "Boss besiegen[X]",
+    "MSG_STARTER_OBJ_LONG": "Besiege den feindlichen Anfuehrer,[NL]um das Startkapitel zu gewinnen.[X]",
+    "MSG_STARTER_OPENING": "[OpenMidLeft][LoadFace][FID_Eirika]Willkommen bei fireemblem8-starter![NL]Besiege den Anfuehrer vor dir.[A][X]",
+    "MSG_STARTER_BOSS_DEFEAT": "[OpenMidLeft][LoadFace][FID_ONeill]Argh... Schon geschlagen![A][X]",
+    "MSG_STARTER_VICTORY": "[OpenMidLeft][LoadFace][FID_Eirika]Sieg! Passe dieses Startkapitel an,[NL]um dein eigenes Spiel zu bauen.[A][X]"
+  }
+}

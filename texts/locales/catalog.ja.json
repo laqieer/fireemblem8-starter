@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "locale": "ja",
+  "strings": {
+    "MSG_STARTER_CHAPTER_TITLE": "序章　最初の一歩[X]",
+    "MSG_STARTER_OBJ_SHORT": "敵将撃破[X]",
+    "MSG_STARTER_OBJ_LONG": "敵の指揮官を倒すと[NL]スターター章クリア。[X]",
+    "MSG_STARTER_OPENING": "[OpenMidLeft][LoadFace][FID_Eirika]fireemblem8-starter へようこそ！[NL]前方の敵将を倒せば勝利です。[A][X]",
+    "MSG_STARTER_BOSS_DEFEAT": "[OpenMidLeft][LoadFace][FID_ONeill]ぐっ……ここまでか！[A][X]",
+    "MSG_STARTER_VICTORY": "[OpenMidLeft][LoadFace][FID_Eirika]勝利！このスターター章を編集して[NL]自分のゲームを作り始めましょう。[A][X]"
+  }
+}

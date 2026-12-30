@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "locale": "es",
+  "strings": {
+    "MSG_STARTER_CHAPTER_TITLE": "Prologo: Primeros pasos[X]",
+    "MSG_STARTER_OBJ_SHORT": "Vencer jefe[X]",
+    "MSG_STARTER_OBJ_LONG": "Derrota al comandante enemigo[NL]para completar el capitulo inicial.[X]",
+    "MSG_STARTER_OPENING": "[OpenMidLeft][LoadFace][FID_Eirika]Bienvenido a fireemblem8-starter![NL]Derrota al comandante para ganar.[A][X]",
+    "MSG_STARTER_BOSS_DEFEAT": "[OpenMidLeft][LoadFace][FID_ONeill]Agh... Derrotado tan pronto![A][X]",
+    "MSG_STARTER_VICTORY": "[OpenMidLeft][LoadFace][FID_Eirika]Victoria! Edita este capitulo[NL]para crear tu propio juego.[A][X]"
+  }
+}

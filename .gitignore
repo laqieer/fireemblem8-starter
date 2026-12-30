@@ -1,0 +1,59 @@
+# Build outputs and caches
+build/
+.dep/
+*.o
+*.d
+*.elf
+*.map
+*.gba
+*.sav
+*.srm
+*.ss[0-9]
+*.savestate
+*.bps
+*.ups
+*.ips
+
+# Generated asset intermediates
+*.1bpp
+*.4bpp
+*.8bpp
+*.gbapal
+*.lz
+*.rl
+*.fk
+*.feimg*.bin
+*.fetsa*.bin
+*.fetsalock.d/
+*.4bpp.h
+graphics/statscreen/*.bin
+graphics/map/layout/*.bin
+graphics/map/*TileConfiguration*.bin
+sound/direct_sound_samples/*.bin
+sound/songs/midi/*.s
+banim/*.bin
+banim/*.bak
+src/msg_data.c
+src/data/chapter_settings.h
+src/data/map/change/*.inc
+src/data/map/obj_anim/*.inc
+src/data/map/pal_anim/*.inc
+
+# Host tools built locally
+tools/aif2pcm/aif2pcm
+tools/bin2c/bin2c
+tools/gbagfx/gbagfx
+tools/jsonproc/jsonproc
+tools/mid2agb/mid2agb
+tools/preproc/preproc
+tools/scaninc/scaninc
+tools/textencode/textencode
+*.exe
+
+# Local configuration overrides
+config.local.mk
+
+# Python / editor clutter
+__pycache__/
+*.pyc
+.DS_Store

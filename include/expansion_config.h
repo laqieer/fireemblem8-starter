@@ -1,0 +1,596 @@
+#ifndef GUARD_EXPANSION_CONFIG_H
+#define GUARD_EXPANSION_CONFIG_H
+
+/*
+ * Central, committed C configuration contract for the expansion framework
+ * (issue #8). This header is C89/agbcc-safe and is reachable through the
+ * normal include architecture (see include/global.h).
+ *
+ * Every FE8_EXPANSION_* value below has a hardcoded fallback definition
+ * guarded by #ifndef, matching config.mk's own defaults exactly (so the
+ * legacy agbcc/old_agbcc build -- which never receives the modern -D
+ * flags below -- keeps today's exact ROM identity and behavior). The
+ * modern build (see modern.mk's "Framework configuration and ROM
+ * identity" section) instead supplies every one of these as a `-D`
+ * command-line define computed from config.mk plus MODERN_CONFIG/
+ * MODERN_ABI/MODERN_ROM_SIZE and the resolved build commit/fingerprint,
+ * so the #ifndef fallback below is never reached for a modern build.
+ *
+ * See docs/config_identity.md for the full settings reference.
+ */
+
+/* Unconditional: any translation unit that includes global.h can use this
+ * to detect that it is part of the expansion framework. */
+#define FE8_EXPANSION 1
+
+/* --- Semantic version (see config.mk EXPANSION_VERSION_*) --------------- */
+
+#ifndef FE8_EXPANSION_VERSION_MAJOR
+#define FE8_EXPANSION_VERSION_MAJOR 0
+#endif
+
+#ifndef FE8_EXPANSION_VERSION_MINOR
+#define FE8_EXPANSION_VERSION_MINOR 1
+#endif
+
+#ifndef FE8_EXPANSION_VERSION_PATCH
+#define FE8_EXPANSION_VERSION_PATCH 0
+#endif
+
+#ifndef FE8_EXPANSION_VERSION_STRING
+#define FE8_EXPANSION_VERSION_STRING "0.1.0"
+#endif
+
+/* Packed as (major << 16) | (minor << 8) | patch, matching
+ * scripts/modernize/expansion_config.py's compute_version_packed(). */
+#ifndef FE8_EXPANSION_VERSION_PACKED
+#define FE8_EXPANSION_VERSION_PACKED \
+    (((u32)(FE8_EXPANSION_VERSION_MAJOR) << 16) | \
+     ((u32)(FE8_EXPANSION_VERSION_MINOR) << 8) | \
+     (u32)(FE8_EXPANSION_VERSION_PATCH))
+#endif
+
+/* --- Deterministic build metadata (see modern.mk / expansion_config.py) - */
+
+/* Full 40-hex-character git commit SHA the ROM was built from, or the
+ * fixed sentinel "unknown" when no git metadata is available (a source
+ * archive, or git missing). Never a timestamp or branch name. */
+#ifndef FE8_EXPANSION_BUILD_COMMIT
+#define FE8_EXPANSION_BUILD_COMMIT "unknown"
+#endif
+
+/* 16 lowercase hex characters: a SHA-256-derived fingerprint over every
+ * compatibility-relevant setting (version, ABI, ROM size, text shift, ROM
+ * identity, config preset). Two builds with the same fingerprint are
+ * guaranteed to share those settings. */
+#ifndef FE8_EXPANSION_CONFIG_FINGERPRINT
+#define FE8_EXPANSION_CONFIG_FINGERPRINT "0000000000000000"
+#endif
+
+/* "debug" or "release" (see MODERN_CONFIG in modern.mk). */
+#ifndef FE8_EXPANSION_CONFIG_PRESET
+#define FE8_EXPANSION_CONFIG_PRESET "release"
+#endif
+
+/* "aapcs" or "apcs-gnu" (see MODERN_ABI in modern.mk). */
+#ifndef FE8_EXPANSION_ABI
+#define FE8_EXPANSION_ABI "aapcs"
+#endif
+
+/* --- ROM identity (see config.mk EXPANSION_ROM_*) ------------------------ */
+
+#ifndef FE8_EXPANSION_ROM_TITLE
+#define FE8_EXPANSION_ROM_TITLE "FIREEMBLEM2E"
+#endif
+
+#ifndef FE8_EXPANSION_ROM_GAME_CODE
+#define FE8_EXPANSION_ROM_GAME_CODE "BE8E"
+#endif
+
+#ifndef FE8_EXPANSION_ROM_MAKER_CODE
+#define FE8_EXPANSION_ROM_MAKER_CODE "01"
+#endif
+
+#ifndef FE8_EXPANSION_ROM_REVISION
+#define FE8_EXPANSION_ROM_REVISION 0
+#endif
+
+/* Exact output ROM size in bytes (16 MiB or 32 MiB; see MODERN_ROM_SIZE). */
+#ifndef FE8_EXPANSION_ROM_SIZE_BYTES
+#define FE8_EXPANSION_ROM_SIZE_BYTES 0x1000000
+#endif
+
+/* --- Release-aware debug/assertion/logging switches ---------------------- */
+/*
+ * These follow the existing NDEBUG convention already used by
+ * include/gba/isagbprint.h's AGB_ASSERT/AGB_WARNING macros: a debug preset
+ * build compiles without NDEBUG, a release preset build compiles with it.
+ * Subsystems added later can gate development-only code on
+ * FE8_EXPANSION_DEBUG rather than re-deriving this from NDEBUG themselves.
+ */
+#ifndef FE8_EXPANSION_DEBUG
+#ifdef NDEBUG
+#define FE8_EXPANSION_DEBUG 0
+#else
+#define FE8_EXPANSION_DEBUG 1
+#endif
+#endif
+
+#ifndef FE8_EXPANSION_ASSERTIONS_ENABLED
+#define FE8_EXPANSION_ASSERTIONS_ENABLED FE8_EXPANSION_DEBUG
+#endif
+
+#ifndef FE8_EXPANSION_LOGGING_ENABLED
+#define FE8_EXPANSION_LOGGING_ENABLED FE8_EXPANSION_DEBUG
+#endif
+
+/* Internal accelerated-fidelity event-transition instrumentation. This is
+ * never a supported feature/profile setting: only the dedicated modern
+ * autoplay test ROM supplies it through MODERN_INTERNAL_TEST_DEFINES. */
+#ifndef FE8_AUTOPLAY_EVENT_TRACE_TEST
+#define FE8_AUTOPLAY_EVENT_TRACE_TEST 0
+#endif
+
+#if (FE8_AUTOPLAY_EVENT_TRACE_TEST != 0) && (FE8_AUTOPLAY_EVENT_TRACE_TEST != 1)
+#error "FE8_AUTOPLAY_EVENT_TRACE_TEST must be 0 or 1"
+#endif
+
+#if FE8_AUTOPLAY_EVENT_TRACE_TEST \
+    && (!defined(MODERN) || !FE8_EXPANSION_DEBUG)
+#error "FE8_AUTOPLAY_EVENT_TRACE_TEST requires a modern debug test profile"
+#endif
+
+/* --- Save-format compatibility (see config.mk EXPANSION_SAVE_COMPAT_EPOCH,
+ * issue #2 slice 1) -------------------------------------------------------- */
+/*
+ * The explicit save-compatibility epoch/key gating include/save_format.h's
+ * raw-byte classifier's SAVE_COMPAT_SAVE_CONFIG_INCOMPATIBLE state. This is
+ * deliberately independent of FE8_EXPANSION_VERSION_* and
+ * FE8_EXPANSION_CONFIG_FINGERPRINT above: those are stored in the on-media
+ * ExpansionSaveMeta record purely as diagnostics and must never gate save
+ * compatibility by themselves (a build/title/debug/ROM-size-only change
+ * must never make an existing current save look incompatible). Bump only
+ * this value when a save-layout/serialization change requires it -- see
+ * docs/save_format.md.
+ *
+ * Bumped 1 -> 2 for issue #18 sprint 2 alongside SAVE_FORMAT_VERSION_CURRENT
+ * (include/save_format.h): struct ExpansionUserPrefs now occupies part of
+ * ExpansionSaveMeta's `reserved` tail. This default is compiled in only
+ * when config.mk does not itself define EXPANSION_SAVE_COMPAT_EPOCH (the
+ * repository's config.mk does, and is bumped to the same value).
+ */
+#ifndef FE8_EXPANSION_SAVE_COMPAT_EPOCH
+#define FE8_EXPANSION_SAVE_COMPAT_EPOCH 2
+#endif
+
+
+/* --- Locale identity (see config.mk EXPANSION_ENABLED_LOCALES/
+ * EXPANSION_DEFAULT_LOCALE/EXPANSION_PSEUDO_LOCALE, issue #18 sprint 1) --- */
+/*
+ * FE8_EXPANSION_ENABLED_LOCALE_MASK is a bitmask over ExpansionLocaleId
+ * values (include/expansion_locale.h): bit N set means locale id N
+ * (EXPANSION_LOCALE_EN, EXPANSION_LOCALE_QPS_PLOC, ...) is enabled for
+ * this build. FE8_EXPANSION_DEFAULT_LOCALE_ID is the ExpansionLocaleId
+ * ExpansionLocale_GetDefault() returns; it is always one of the bits set
+ * in the mask (scripts/modernize/expansion_config.py validates this
+ * before any modern C/assembly compilation). FE8_EXPANSION_PSEUDO_LOCALE_
+ * ENABLED mirrors whether EXPANSION_LOCALE_QPS_PLOC is enabled (bit 7 of
+ * the mask) as a plain 0/1 flag, purely for callers that want to branch
+ * on "is the ASCII pseudo-locale test harness active" without decoding
+ * the mask themselves.
+ *
+ * The hardcoded fallback below (bit 0 only, i.e. English-only, default
+ * English, pseudo disabled) matches config.mk's own EXPANSION_ENABLED_
+ * LOCALES/EXPANSION_DEFAULT_LOCALE/EXPANSION_PSEUDO_LOCALE defaults
+ * exactly, so the legacy agbcc build (which never receives the modern
+ * -D locale flags -- and never links src/expansion_locale.c at all, see
+ * that file's own header comment) still compiles consistently with
+ * today's implicit English-only behavior.
+ */
+#ifndef FE8_EXPANSION_ENABLED_LOCALE_MASK
+#define FE8_EXPANSION_ENABLED_LOCALE_MASK 0x1u
+#endif
+
+/*
+ * Compile-time popcount of FE8_EXPANSION_ENABLED_LOCALE_MASK's low 8 bits
+ * (EXPANSION_LOCALE_COUNT, include/expansion_locale.h, is fixed at 8) --
+ * the single shared source of truth for "how many locales does this
+ * build actually enable", used both by src/expansion_language_menu.c
+ * (sizing its row table / deciding AUTO_SELECT vs. SHOW_MENU) and by
+ * src/bmsave-lib.c's BuildCurrentExpansionSaveMeta() (issue #18 sprint 6:
+ * deciding whether a brand-new save may auto-stamp a VALID default
+ * ExpansionUserPrefs record, single-enabled-locale builds only, or must
+ * leave that record at the canonical EXPANSION_USER_PREFS_UNSET all-zero
+ * pattern so a genuinely multi-enabled-locale build's mandatory
+ * first-start prompt is never silently skipped). Both call sites must
+ * stay legacy-agbcc-compilable, so this is a plain preprocessor bit-sum,
+ * never a call to ExpansionLocale_IsEnabled() (src/expansion_locale.c,
+ * modern-linked only).
+ */
+#define FE8_EXPANSION_ENABLED_LOCALE_COUNT \
+    (((FE8_EXPANSION_ENABLED_LOCALE_MASK >> 0) & 1) + \
+     ((FE8_EXPANSION_ENABLED_LOCALE_MASK >> 1) & 1) + \
+     ((FE8_EXPANSION_ENABLED_LOCALE_MASK >> 2) & 1) + \
+     ((FE8_EXPANSION_ENABLED_LOCALE_MASK >> 3) & 1) + \
+     ((FE8_EXPANSION_ENABLED_LOCALE_MASK >> 4) & 1) + \
+     ((FE8_EXPANSION_ENABLED_LOCALE_MASK >> 5) & 1) + \
+     ((FE8_EXPANSION_ENABLED_LOCALE_MASK >> 6) & 1) + \
+     ((FE8_EXPANSION_ENABLED_LOCALE_MASK >> 7) & 1))
+
+#ifndef FE8_EXPANSION_DEFAULT_LOCALE_ID
+#define FE8_EXPANSION_DEFAULT_LOCALE_ID 0
+#endif
+
+#ifndef FE8_EXPANSION_PSEUDO_LOCALE_ENABLED
+#define FE8_EXPANSION_PSEUDO_LOCALE_ENABLED 0
+#endif
+
+/* --- Internal modern-build discriminator (see modern.mk) ---------------- */
+/*
+ * Build-provenance flag, NOT a user-facing feature flag: the modern build
+ * (modern.mk) supplies -DFE8_EXPANSION_MODERN_BUILD=1 for every one of its
+ * translation units, while the legacy agbcc/old_agbcc build (which never
+ * receives the modern -D flags) keeps the 0 fallback below. It is
+ * deliberately NOT folded into FE8_EXPANSION_CONFIG_FINGERPRINT and never
+ * touches save-compatibility or ROM identity -- it only lets always-linked
+ * modern-only negative-control scaffolding (e.g. the issue #6 danger/range
+ * overlay semantic probe in src/playerphase.c) stay present and zero in
+ * every modern build without emitting an unreferenced legacy ewram_data
+ * object -- a silent orphan under ldscript.txt's per-object ewram_data
+ * enumeration, which does not list src/playerphase.o. Do not gate feature
+ * behaviour on this; gate always-linked provenance/negative-control state
+ * only (feature writes stay gated on the feature flags below).
+ */
+#ifndef FE8_EXPANSION_MODERN_BUILD
+#define FE8_EXPANSION_MODERN_BUILD 0
+#endif
+
+#if (FE8_EXPANSION_MODERN_BUILD != 0) && (FE8_EXPANSION_MODERN_BUILD != 1)
+#error "FE8_EXPANSION_MODERN_BUILD must be 0 or 1"
+#endif
+
+/* --- Starter-feature opt-in switches (issue #6) ------------------------- */
+/* See config.mk EXPANSION_MECHANICS_HOOKS, EXPANSION_MECHANICS_SAMPLE,
+ * EXPANSION_DANGER_OVERLAY_MENU, EXPANSION_BLUE_PHASE_DELEGATE, and
+ * EXPANSION_STARTER_CONTENT. */
+/*
+ * Independent 0/1 build flags for the issue #6 starter features. Each
+ * defaults to 0, so the legacy agbcc build (which never receives the modern
+ * -D flags) and any default modern build link none of these features and
+ * stay behaviour-identical to today's ROM. The modern build supplies each as
+ * a -D define computed from config.mk's matching EXPANSION_* value (see
+ * modern.mk), after scripts/modernize/expansion_config.py has validated it
+ * (only 0 or 1) and folded every one of them into the config-identity
+ * fingerprint. See docs/starter_features.md.
+ */
+
+/* Link the public battle-stat mechanics hook registry
+ * (include/expansion_mechanics.h, src/expansion_mechanics.c). */
+#ifndef FE8_EXPANSION_MECHANICS_HOOKS
+#define FE8_EXPANSION_MECHANICS_HOOKS 0
+#endif
+
+/* Register the bundled sample mechanic through that registry. Requires
+ * FE8_EXPANSION_MECHANICS_HOOKS (enforced below and in expansion_config.py). */
+#ifndef FE8_EXPANSION_MECHANICS_SAMPLE
+#define FE8_EXPANSION_MECHANICS_SAMPLE 0
+#endif
+
+/* Expose the player-facing danger/range overlay map-menu surface, reusing
+ * the existing danger-zone range path (src/playerphase.c). */
+#ifndef FE8_EXPANSION_DANGER_OVERLAY_MENU
+#define FE8_EXPANSION_DANGER_OVERLAY_MENU 0
+#endif
+
+/*
+ * One-phase Charge-style blue delegation (issue #87). This permanent
+ * project choice is modern-only because it consumes issue #85's transient
+ * blue controller and semantic telemetry.
+ */
+#ifndef FE8_EXPANSION_BLUE_PHASE_DELEGATE
+#define FE8_EXPANSION_BLUE_PHASE_DELEGATE 0
+#endif
+
+/* #if would otherwise silently treat undefined identifiers as zero. */
+#ifndef FE8_ARCHIVAL_BUILD
+#pragma GCC diagnostic push
+#pragma GCC diagnostic error "-Wundef"
+#endif
+
+#if (FE8_EXPANSION_BLUE_PHASE_DELEGATE != 0) \
+    && (FE8_EXPANSION_BLUE_PHASE_DELEGATE != 1)
+#error "FE8_EXPANSION_BLUE_PHASE_DELEGATE must be 0 or 1"
+#endif
+
+#ifndef FE8_ARCHIVAL_BUILD
+#pragma GCC diagnostic pop
+#endif
+
+#if FE8_EXPANSION_BLUE_PHASE_DELEGATE && !FE8_EXPANSION_MODERN_BUILD
+#error "FE8_EXPANSION_BLUE_PHASE_DELEGATE=1 requires the modern issue #85 blue controller"
+#endif
+
+/* Link the bundled generated-data content example: the framework-authored
+ * item ITEM_EXPANSION_CE (src/data/items_expansion.json) and the mechanic
+ * that reads it, registered through the public hook registry
+ * (include/expansion_starter_content.h, src/expansion_starter_content.c).
+ *
+ * This flag gates CONTENT BEHAVIOUR only. The item RECORD itself is owned by
+ * the issue #10 ID-space platform and is generated purely from the active
+ * item ID cap (FE8_ITEM_ID_CAP >= ITEM_ID_EXPANSION_FIRST), so the platform
+ * stays independently testable at any cap with this flag off. */
+#ifndef FE8_EXPANSION_STARTER_CONTENT
+#define FE8_EXPANSION_STARTER_CONTENT 0
+#endif
+
+/*
+ * Optional issue #42 reference implementation. The typed AoE core API and
+ * item/action/AI registry seam are modern framework infrastructure; this
+ * flag controls only the bundled radius-heal reference effect and its
+ * deterministic runtime probe.
+ */
+#ifndef FE8_EXPANSION_AOE_REFERENCE
+#define FE8_EXPANSION_AOE_REFERENCE 0
+#endif
+
+#if (FE8_EXPANSION_AOE_REFERENCE != 0) \
+    && (FE8_EXPANSION_AOE_REFERENCE != 1)
+#error "FE8_EXPANSION_AOE_REFERENCE must be 0 or 1"
+#endif
+
+/*
+ * Optional issue #77 custom battle spell-effect runtime. This permanent
+ * project choice is available only in the modern AAPCS lane; the archival
+ * lane retains this zero fallback and links no custom dispatcher or assets.
+ */
+#ifndef FE8_EXPANSION_CUSTOM_SPELL_EFFECTS
+#define FE8_EXPANSION_CUSTOM_SPELL_EFFECTS 0
+#endif
+
+#if (FE8_EXPANSION_CUSTOM_SPELL_EFFECTS != 0) \
+    && (FE8_EXPANSION_CUSTOM_SPELL_EFFECTS != 1)
+#error "FE8_EXPANSION_CUSTOM_SPELL_EFFECTS must be 0 or 1"
+#endif
+
+/*
+ * Opt-in CJK runtime overflow guard. Generated locale catalogs are wrapped
+ * deterministically at build time regardless of this flag; enabling it adds
+ * a second, allocation-aware guard for dynamic substitutions. It defaults to
+ * zero in every legacy and ordinary modern build to retain legacy behavior.
+ */
+#ifndef FE8_EXPANSION_LOCALIZED_TEXT_AUTO_WRAP
+#define FE8_EXPANSION_LOCALIZED_TEXT_AUTO_WRAP 0
+#endif
+
+#if (FE8_EXPANSION_LOCALIZED_TEXT_AUTO_WRAP != 0) \
+    && (FE8_EXPANSION_LOCALIZED_TEXT_AUTO_WRAP != 1)
+#error "FE8_EXPANSION_LOCALIZED_TEXT_AUTO_WRAP must be 0 or 1"
+#endif
+
+/*
+ * Optional casual defeat policy. When enabled, only ordinary combat/arena
+ * player defeats are marked for chapter-boundary restoration. Scripted deaths
+ * and explicit permanent removals continue to use the legacy UnitKill path.
+ * The marker is part of the existing serialized unit state; no save layout
+ * or compatibility epoch change is required.
+ */
+#ifndef FE8_EXPANSION_CASUAL_MODE
+#define FE8_EXPANSION_CASUAL_MODE 0
+#endif
+
+#if (FE8_EXPANSION_CASUAL_MODE != 0) \
+    && (FE8_EXPANSION_CASUAL_MODE != 1)
+#error "FE8_EXPANSION_CASUAL_MODE must be 0 or 1"
+#endif
+
+/*
+ * Optional high-resolution MP2K PCM mixer (issue #83). The modern build
+ * supplies this through config.mk; the archival lane keeps it off and rejects
+ * any attempted opt-in before compilation.
+ */
+#ifndef FE8_EXPANSION_HQ_MIXER
+#define FE8_EXPANSION_HQ_MIXER 0
+#endif
+
+#if (FE8_EXPANSION_HQ_MIXER != 0) && (FE8_EXPANSION_HQ_MIXER != 1)
+#error "FE8_EXPANSION_HQ_MIXER must be 0 or 1"
+#endif
+
+#if FE8_EXPANSION_HQ_MIXER && !FE8_EXPANSION_MODERN_BUILD
+#error "FE8_EXPANSION_HQ_MIXER requires the modern AAPCS build"
+#endif
+
+#if FE8_EXPANSION_HQ_MIXER \
+    && ((FE8_EXPANSION_ENABLED_LOCALE_MASK & ~0x81u) != 0)
+#error "FE8_EXPANSION_HQ_MIXER requires an en or en,qps-ploc profile to retain IWRAM stack headroom"
+#endif
+
+#ifndef FE8_EXPANSION_AUTOPLAY_STRATEGIES
+#define FE8_EXPANSION_AUTOPLAY_STRATEGIES 0
+#endif
+
+#if (FE8_EXPANSION_AUTOPLAY_STRATEGIES != 0) \
+    && (FE8_EXPANSION_AUTOPLAY_STRATEGIES != 1)
+#error "FE8_EXPANSION_AUTOPLAY_STRATEGIES must be 0 or 1"
+#endif
+
+#ifndef FE8_EXPANSION_AUTOPLAY_PLANNER
+#define FE8_EXPANSION_AUTOPLAY_PLANNER 0
+#endif
+
+#if (FE8_EXPANSION_AUTOPLAY_PLANNER != 0) \
+    && (FE8_EXPANSION_AUTOPLAY_PLANNER != 1)
+#error "FE8_EXPANSION_AUTOPLAY_PLANNER must be 0 or 1"
+#endif
+
+#if FE8_EXPANSION_AUTOPLAY_PLANNER && !FE8_EXPANSION_DEBUG
+#error "FE8_EXPANSION_AUTOPLAY_PLANNER is modern-debug-only"
+#endif
+
+/*
+ * Permanent BGM continuation policy (issues #37/#39). The modern build
+ * supplies the numeric value resolved from config.mk; the legacy build uses
+ * preserve, which is the historical behavior. This is configuration
+ * identity only and never a save-format compatibility key.
+ */
+#ifndef FE8_EXPANSION_BGM_CONTINUATION_POLICY
+#define FE8_EXPANSION_BGM_CONTINUATION_POLICY 0
+#endif
+
+#if (FE8_EXPANSION_BGM_CONTINUATION_POLICY < 0) \
+    || (FE8_EXPANSION_BGM_CONTINUATION_POLICY > 2)
+#error "FE8_EXPANSION_BGM_CONTINUATION_POLICY must be preserve (0), resume (1), or restart (2)"
+#endif
+
+/* --- Flashcart-safety switches (issue #558) ----------------------------- */
+
+/*
+ * Opt-in composite EZ-FLASH OMEGA build gate that enables both
+ * FE8_EXPANSION_DISABLE_AUTOSAVE and FE8_EXPANSION_FLASHCART_SAFE_HEADER.
+ */
+#ifndef FE8_EXPANSION_EZFLASH_OMEGA
+#define FE8_EXPANSION_EZFLASH_OMEGA 0
+#endif
+
+#ifndef FE8_ARCHIVAL_BUILD
+#pragma GCC diagnostic push
+#pragma GCC diagnostic error "-Wundef"
+#endif
+
+#if (FE8_EXPANSION_EZFLASH_OMEGA != 0) && (FE8_EXPANSION_EZFLASH_OMEGA != 1)
+#error "FE8_EXPANSION_EZFLASH_OMEGA must be 0 or 1"
+#endif
+
+#ifndef FE8_ARCHIVAL_BUILD
+#pragma GCC diagnostic pop
+#endif
+
+/*
+ * Opt-in suppression of high-frequency automatic in-game suspend/SRAM
+ * writes (`WriteAutoSuspendSave` and mid-chapter `PidStatsRecordLoseData`
+ * SRAM updates). Explicit manual Map Menu `Suspend` (`WriteSuspendPlayerIdle`)
+ * and `WriteGameSave` paths stay enabled.
+ */
+#ifndef FE8_EXPANSION_DISABLE_AUTOSAVE
+#define FE8_EXPANSION_DISABLE_AUTOSAVE FE8_EXPANSION_EZFLASH_OMEGA
+#endif
+
+/*
+ * Opt-in GBA ROM header identity masking (`BE8E` -> `BE8X`, default
+ * `FIREEMBLEM2E` -> `FE8EXPANSION`) so flashcart kernels such as
+ * EZ-FLASH OMEGA (`Check_Fire_Emblem()` / `use_internal_engine()`) do not
+ * apply vanilla-address patches onto rebuilt ROMs.
+ */
+#ifndef FE8_EXPANSION_FLASHCART_SAFE_HEADER
+#define FE8_EXPANSION_FLASHCART_SAFE_HEADER FE8_EXPANSION_EZFLASH_OMEGA
+#endif
+
+#ifndef FE8_ARCHIVAL_BUILD
+#pragma GCC diagnostic push
+#pragma GCC diagnostic error "-Wundef"
+#endif
+
+#if (FE8_EXPANSION_DISABLE_AUTOSAVE != 0) \
+    && (FE8_EXPANSION_DISABLE_AUTOSAVE != 1)
+#error "FE8_EXPANSION_DISABLE_AUTOSAVE must be 0 or 1"
+#endif
+
+#if (FE8_EXPANSION_FLASHCART_SAFE_HEADER != 0) \
+    && (FE8_EXPANSION_FLASHCART_SAFE_HEADER != 1)
+#error "FE8_EXPANSION_FLASHCART_SAFE_HEADER must be 0 or 1"
+#endif
+
+#if FE8_EXPANSION_EZFLASH_OMEGA && !FE8_EXPANSION_DISABLE_AUTOSAVE
+#error "FE8_EXPANSION_EZFLASH_OMEGA=1 requires FE8_EXPANSION_DISABLE_AUTOSAVE=1"
+#endif
+
+#if FE8_EXPANSION_EZFLASH_OMEGA && !FE8_EXPANSION_FLASHCART_SAFE_HEADER
+#error "FE8_EXPANSION_EZFLASH_OMEGA=1 requires FE8_EXPANSION_FLASHCART_SAFE_HEADER=1"
+#endif
+
+#ifndef FE8_ARCHIVAL_BUILD
+#pragma GCC diagnostic pop
+#endif
+
+/* --- Map unit stat balance debug menu (issue #578) ---------------------- */
+
+/*
+ * Map-phase unit stat debug menu for tweaking live unit stats in RAM across
+ * all four factions (Blue, Red, Green, and 4P/Purple). The modern build
+ * (scripts/modernize/expansion_config.py + modern.mk) supplies 1 by default
+ * for MODERN_CONFIG=debug (the unified debug build) and 0 for release unless
+ * explicitly overridden; this standalone fallback matches config.mk (0) so
+ * archival and isolated non-configured compiles omit the feature cleanly.
+ */
+#ifndef FE8_EXPANSION_UNIT_STAT_DEBUG_MENU
+#define FE8_EXPANSION_UNIT_STAT_DEBUG_MENU 0
+#endif
+
+#ifndef FE8_ARCHIVAL_BUILD
+#pragma GCC diagnostic push
+#pragma GCC diagnostic error "-Wundef"
+#endif
+
+#if (FE8_EXPANSION_UNIT_STAT_DEBUG_MENU != 0) \
+    && (FE8_EXPANSION_UNIT_STAT_DEBUG_MENU != 1)
+#error "FE8_EXPANSION_UNIT_STAT_DEBUG_MENU must be 0 or 1"
+#endif
+
+#if FE8_EXPANSION_UNIT_STAT_DEBUG_MENU && !FE8_EXPANSION_MODERN_BUILD
+#error "FE8_EXPANSION_UNIT_STAT_DEBUG_MENU=1 requires the modern expansion build"
+#endif
+
+#ifndef FE8_ARCHIVAL_BUILD
+#pragma GCC diagnostic pop
+#endif
+
+/* --- MuzaiPixel fallback for FEHRR-missing CJK glyphs (issue #655) ------- */
+
+/*
+ * Selects DWNfonts/MuzaiPixel (OFL-1.1) 2bpp pixel glyphs (1, modern default)
+ * instead of FEBuilderGBA-rasterized Noto Sans CJK glyphs (0) strictly for
+ * CJK scalars absent from FEHRR. Standalone/archival compiles keep 0 because
+ * the archival lane has no localized CJK font tables.
+ */
+#ifndef FE8_EXPANSION_MUZAIPIXEL_FALLBACK
+#if FE8_EXPANSION_MODERN_BUILD
+#define FE8_EXPANSION_MUZAIPIXEL_FALLBACK 1
+#else
+#define FE8_EXPANSION_MUZAIPIXEL_FALLBACK 0
+#endif
+#endif
+
+#ifndef FE8_ARCHIVAL_BUILD
+#pragma GCC diagnostic push
+#pragma GCC diagnostic error "-Wundef"
+#endif
+
+#if (FE8_EXPANSION_MUZAIPIXEL_FALLBACK != 0) \
+    && (FE8_EXPANSION_MUZAIPIXEL_FALLBACK != 1)
+#error "FE8_EXPANSION_MUZAIPIXEL_FALLBACK must be 0 or 1"
+#endif
+
+#if FE8_EXPANSION_MUZAIPIXEL_FALLBACK && !FE8_EXPANSION_MODERN_BUILD
+#error "FE8_EXPANSION_MUZAIPIXEL_FALLBACK=1 requires the modern expansion build"
+#endif
+
+#ifndef FE8_ARCHIVAL_BUILD
+#pragma GCC diagnostic pop
+#endif
+
+/* Defence in depth: the same relationships expansion_config.py rejects at
+ * configure time are hard compile errors here, so a hand-passed -D (or a
+ * future include-only consumer) can never build a sample with no registry,
+ * or the bundled content with no registry to register it into. The content
+ * flag's OTHER dependency -- an item cap that actually reaches
+ * ITEM_EXPANSION_CE -- needs include/id_space.h and is therefore asserted in
+ * include/expansion_starter_content.h, which owns that include. */
+#if FE8_EXPANSION_MECHANICS_SAMPLE && !FE8_EXPANSION_MECHANICS_HOOKS
+#error "FE8_EXPANSION_MECHANICS_SAMPLE=1 requires FE8_EXPANSION_MECHANICS_HOOKS=1"
+#endif
+
+#if FE8_EXPANSION_STARTER_CONTENT && !FE8_EXPANSION_MECHANICS_HOOKS
+#error "FE8_EXPANSION_STARTER_CONTENT=1 requires FE8_EXPANSION_MECHANICS_HOOKS=1"
+#endif
+
+#endif /* GUARD_EXPANSION_CONFIG_H */

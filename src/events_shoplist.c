@@ -1,0 +1,531 @@
+#include "global.h"
+#include "constants/items.h"
+#include "eventinfo.h"
+
+// 0x89ED70C
+CONST_DATA u8 ShopList_Tower5_0[] = {
+    ITEM_SWORD_KILLER, 22,
+    ITEM_LANCE_KILLER, 22,
+    ITEM_AXE_KILLER, 22,
+    ITEM_BOW_KILLER, 22,
+    ITEM_BLUEGEM, 4,
+    ITEM_REDGEM, 8,
+    ITEM_NONE, 0,
+};
+
+// 0x89ED71A
+CONST_DATA u8 ShopList_Tower5_1[] = {
+    ITEM_ANIMA_THUNDER, 22,
+    ITEM_LIGHT_SHINE, 22,
+    ITEM_DARK_LUNA, 22,
+    ITEM_STAFF_RECOVER, 22,
+    ITEM_BLUEGEM, 4,
+    ITEM_REDGEM, 8,
+    ITEM_NONE, 0,
+};
+
+// 0x89ED728
+CONST_DATA u8 ShopList_Tower6_0[] = {
+    ITEM_STAFF_PHYSIC, 40,
+    ITEM_STAFF_FORTIFY, 20,
+    ITEM_STAFF_SILENCE, 20,
+    ITEM_STAFF_RESTORE, 20,
+    ITEM_NONE, 0,
+};
+
+// 0x89ED732
+CONST_DATA u8 ShopList_Tower6_1[] = {
+    ITEM_SWORD_STEEL, 10,
+    ITEM_BLADE_STEEL, 10,
+    ITEM_SWORD_BRAVE, 5,
+    ITEM_LANCE_STEEL, 20,
+    ITEM_LANCE_BRAVE, 5,
+    ITEM_AXE_STEEL, 20,
+    ITEM_AXE_BRAVE, 5,
+    ITEM_BOW_STEEL, 20,
+    ITEM_BOW_BRAVE, 5,
+    ITEM_NONE, 0,
+};
+
+// 0x89ED746
+CONST_DATA u8 ShopList_Tower6_2[] = {
+    ITEM_ANIMA_ELFIRE, 25,
+    ITEM_ANIMA_BOLTING, 9,
+    ITEM_LIGHT_DIVINE, 25,
+    ITEM_LIGHT_PURGE, 8,
+    ITEM_DARK_NOSFERATU, 25,
+    ITEM_DARK_ECLIPSE, 8,
+    ITEM_NONE, 0,
+};
+
+// 0x89ED754
+CONST_DATA u8 ShopList_Ruin3_0[] = {
+    ITEM_ANIMA_ELFIRE, 27,
+    ITEM_LIGHT_DIVINE, 28,
+    ITEM_DARK_NOSFERATU, 28,
+    ITEM_WHITEGEM, 2,
+    ITEM_BLUEGEM, 5,
+    ITEM_REDGEM, 10,
+    ITEM_NONE, 0,
+};
+
+// 0x89ED762
+CONST_DATA u8 ShopList_Ruin3_1[] = {
+    ITEM_BLADE_STEEL, 23,
+    ITEM_LANCE_STEEL, 20,
+    ITEM_AXE_STEEL, 20,
+    ITEM_BOW_STEEL, 20,
+    ITEM_WHITEGEM, 2,
+    ITEM_BLUEGEM, 5,
+    ITEM_REDGEM, 10,
+    ITEM_NONE, 0,
+};
+
+// 0x89ED772
+CONST_DATA u8 ShopList_Ruin4_0[] = {
+    ITEM_SWORD_KILLER, 25,
+    ITEM_LANCE_KILLER, 25,
+    ITEM_AXE_KILLER, 25,
+    ITEM_BOW_KILLER, 25,
+    ITEM_NONE, 0,
+};
+
+// 0x89ED77C
+CONST_DATA u8 ShopList_Ruin4_1[] = {
+    ITEM_SWORD_ARMORSLAYER, 10,
+    ITEM_SWORD_WYRMSLAYER, 10,
+    ITEM_SWORD_ZANBATO, 10,
+    ITEM_LANCE_HEAVYSPEAR, 10,
+    ITEM_LANCE_DRAGON, 10,
+    ITEM_LANCE_HORSESLAYER, 10,
+    ITEM_AXE_SWORDSLAYER, 10,
+    ITEM_AXE_HALBERD, 10,
+    ITEM_AXE_DRAGON, 10,
+    ITEM_BOW_LONGBOW, 10,
+    ITEM_NONE, 0,
+};
+
+// 0x89ED792
+CONST_DATA u8 ShopList_Ruin5_0[] = {
+    ITEM_SWORD_SILVER, 25,
+    ITEM_LANCE_SILVER, 25,
+    ITEM_AXE_SILVER, 25,
+    ITEM_BOW_SILVER, 25,
+    ITEM_NONE, 0,
+};
+
+// 0x89ED79C
+CONST_DATA u8 ShopList_Ruin5_1[] = {
+    ITEM_STAFF_RESTORE, 20,
+    ITEM_STAFF_SILENCE, 20,
+    ITEM_STAFF_PHYSIC, 20,
+    ITEM_STAFF_FORTIFY, 20,
+    ITEM_STAFF_MEND, 20,
+    ITEM_NONE, 0,
+};
+
+// 0x89ED7A8
+CONST_DATA u8 ShopList_Ruin5_2[] = {
+    ITEM_ANIMA_ELFIRE, 25,
+    ITEM_ANIMA_FIMBULVETR, 9,
+    ITEM_LIGHT_DIVINE, 25,
+    ITEM_LIGHT_AURA, 8,
+    ITEM_DARK_NOSFERATU, 25,
+    ITEM_DARK_FENRIR, 8,
+    ITEM_NONE, 0,
+};
+
+// 0x89ED7B6
+CONST_DATA u8 ShopList_Ruin7_0[] = {
+    ITEM_WHITEGEM, 20,
+    ITEM_BLUEGEM, 50,
+    ITEM_REDGEM, 30,
+    ITEM_NONE, 0,
+};
+
+// 0x89ED7BE
+CONST_DATA u8 ShopList_Ruin8_0[] = {
+    ITEM_SWORD_WYRMSLAYER, 30,
+    ITEM_LANCE_DRAGON, 30,
+    ITEM_AXE_DRAGON, 40,
+    ITEM_NONE, 0,
+};
+
+// 0x89ED7C6
+CONST_DATA u8 ShopList_Ruin10_0[] = {
+    ITEM_WHITEGEM, 90,
+    ITEM_MEMBERCARD, 10,
+    ITEM_NONE, 0,
+};
+
+/* Issue #5 Batch 3c: the ShopList_Event_Ch2Armory array below (through
+ * the matching #endif) is canonically generated from
+ * src/data/ch2_shops.json -- see scripts/generated_data/shops/ and
+ * docs/generated_data.md's "shops" schema section.
+ * build/generated/data/data_ch2_shops.o(.data) is linked in its place
+ * (ldscript.txt places it immediately after this file's own (.data), so
+ * this excluded array leaves zero address gap). The array itself is
+ * deliberately left in place, verbatim, rather than deleted:
+ * generated-data-check's round-trip parser
+ * (scripts/generated_data/shops/parser.py) reads this exact source text
+ * to keep proving the generated table byte-for-byte identical in
+ * meaning to it. Never hand-edit the array below -- edit
+ * src/data/ch2_shops.json and regenerate instead. */
+#define GENERATED_DATA_SHOPS_CH2_LINKED 1
+
+#if !GENERATED_DATA_SHOPS_CH2_LINKED
+// 0x89ED7CC
+CONST_DATA u16 ShopList_Event_Ch2Armory[] = {
+    ITEM_SWORD_SLIM,
+    ITEM_SWORD_IRON,
+    ITEM_LANCE_SLIM,
+    ITEM_LANCE_IRON,
+    ITEM_AXE_IRON,
+
+    ITEM_NONE,
+};
+#endif /* !GENERATED_DATA_SHOPS_CH2_LINKED */
+
+/* The excluded array above is not actually a binary-layout prefix of
+ * this translation unit's .data -- every ShopList_Tower and
+ * ShopList_Ruin array above (still hand-written) must stay glued
+ * together, unshifted, ahead of it, while every ShopList_* array below
+ * (starting with ShopList_Event_Ch5Armory) must stay glued together,
+ * unshifted, right after it. Redirect everything from here into a
+ * distinctly named section so ldscript.txt can place the generated
+ * object's single symbol at the exact original address without moving
+ * either side. See ldscript.txt and docs/generated_data.md's "shops"
+ * section. */
+#undef CONST_DATA
+#define CONST_DATA SECTION(".data.shopch2tail")
+
+// 0x89ED7D8
+CONST_DATA u16 ShopList_Event_Ch5Armory[] = {
+    ITEM_SWORD_SLIM,
+    ITEM_SWORD_IRON,
+    ITEM_SWORD_STEEL,
+    ITEM_LANCE_SLIM,
+    ITEM_LANCE_IRON,
+    ITEM_LANCE_STEEL,
+    ITEM_AXE_IRON,
+    ITEM_AXE_STEEL,
+    ITEM_BOW_IRON,
+    ITEM_BOW_STEEL,
+
+    ITEM_NONE,
+};
+
+// 0x89ED7EE
+CONST_DATA u16 ShopList_Event_Ch5Vendor[] = {
+    ITEM_ANIMA_FIRE,
+    ITEM_LIGHT_LIGHTNING,
+    ITEM_STAFF_HEAL,
+    ITEM_VULNERARY,
+
+    ITEM_NONE,
+};
+
+// 0x89ED7F8
+CONST_DATA u16 ShopList_Event_Ch9aVendor[] = {
+    ITEM_ANIMA_FIRE,
+    ITEM_ANIMA_THUNDER,
+    ITEM_LIGHT_LIGHTNING,
+    ITEM_LIGHT_SHINE,
+    ITEM_STAFF_HEAL,
+    ITEM_STAFF_MEND,
+    ITEM_STAFF_UNLOCK,
+    ITEM_VULNERARY,
+    ITEM_ANTITOXIN,
+    ITEM_TORCH,
+
+    ITEM_NONE,
+};
+
+// 0x89ED80E
+CONST_DATA u16 ShopList_Event_Ch9aArmory[] = {
+    ITEM_SWORD_IRON,
+    ITEM_SWORD_STEEL,
+    ITEM_BLADE_IRON,
+    ITEM_LANCE_IRON,
+    ITEM_LANCE_STEEL,
+    ITEM_LANCE_JAVELIN,
+    ITEM_AXE_IRON,
+    ITEM_AXE_STEEL,
+    ITEM_AXE_HANDAXE,
+    ITEM_BOW_IRON,
+    ITEM_BOW_STEEL,
+
+    ITEM_NONE,
+};
+
+// 0x89ED826
+CONST_DATA u16 ShopList_Ch12A_0[] = {
+    ITEM_ANIMA_FIRE,
+    ITEM_ANIMA_THUNDER,
+    ITEM_LIGHT_LIGHTNING,
+    ITEM_LIGHT_SHINE,
+    ITEM_STAFF_HEAL,
+    ITEM_STAFF_MEND,
+    ITEM_STAFF_RESTORE,
+    ITEM_VULNERARY,
+    ITEM_ELIXIR,
+    ITEM_PUREWATER,
+    ITEM_ANTITOXIN,
+
+    ITEM_NONE,
+};
+
+// 0x89ED83E
+CONST_DATA u16 ShopList_Ch14A_0[] = {
+    ITEM_BLADE_STEEL,
+    ITEM_BLADE_SILVER,
+    ITEM_SWORD_KILLER,
+    ITEM_LANCE_KILLER,
+    ITEM_AXE_BATTLEAXE,
+    ITEM_AXE_KILLER,
+    ITEM_BOW_KILLER,
+    ITEM_STAFF_BARRIER,
+    ITEM_STAFF_PHYSIC,
+    ITEM_LOCKPICK,
+    ITEM_HEROCREST,
+    ITEM_KNIGHTCREST,
+    ITEM_ORIONSBOLT,
+    ITEM_ELYSIANWHIP,
+    ITEM_GUIDINGRING,
+    ITEM_OCEANSEAL,
+
+    ITEM_NONE,
+};
+
+// 0x89ED860
+CONST_DATA u16 ShopList_Ch15A_0[] = {
+    ITEM_ANIMA_THUNDER,
+    ITEM_ANIMA_ELFIRE,
+    ITEM_LIGHT_SHINE,
+    ITEM_LIGHT_DIVINE,
+    ITEM_DARK_FLUX,
+    ITEM_STAFF_HEAL,
+    ITEM_STAFF_MEND,
+    ITEM_STAFF_RESTORE,
+    ITEM_VULNERARY,
+    ITEM_ELIXIR,
+    ITEM_PUREWATER,
+    ITEM_ANTITOXIN,
+
+    ITEM_NONE,
+};
+
+// 0x89ED87A
+CONST_DATA u16 ShopList_Ch17A_0[] = {
+    ITEM_ANIMA_THUNDER,
+    ITEM_ANIMA_ELFIRE,
+    ITEM_LIGHT_SHINE,
+    ITEM_LIGHT_DIVINE,
+    ITEM_DARK_FLUX,
+    ITEM_DARK_NOSFERATU,
+    ITEM_STAFF_HEAL,
+    ITEM_STAFF_MEND,
+    ITEM_STAFF_RESTORE,
+    ITEM_ELIXIR,
+    ITEM_PUREWATER,
+    ITEM_ANTITOXIN,
+
+    ITEM_NONE,
+};
+
+// 0x89ED894
+CONST_DATA u16 ShopList_Ch17A_1[] = {
+    ITEM_SWORD_IRON,
+    ITEM_SWORD_STEEL,
+    ITEM_SWORD_LANCEREAVER,
+    ITEM_SWORD_KILLER,
+    ITEM_LANCE_IRON,
+    ITEM_LANCE_STEEL,
+    ITEM_LANCE_AXEREAVER,
+    ITEM_LANCE_KILLER,
+    ITEM_LANCE_JAVELIN,
+    ITEM_AXE_IRON,
+    ITEM_AXE_STEEL,
+    ITEM_AXE_SWORDREAVER,
+    ITEM_AXE_KILLER,
+    ITEM_AXE_HANDAXE,
+    ITEM_BOW_IRON,
+    ITEM_BOW_STEEL,
+    ITEM_BOW_KILLER,
+
+    ITEM_NONE,
+};
+
+// 0x89ED8B8
+CONST_DATA u16 ShopList_Ch19A_0[] = {
+    ITEM_STAFF_BARRIER,
+    ITEM_STAFF_PHYSIC,
+    ITEM_HEROCREST,
+    ITEM_KNIGHTCREST,
+    ITEM_ORIONSBOLT,
+    ITEM_ELYSIANWHIP,
+    ITEM_GUIDINGRING,
+    ITEM_OCEANSEAL,
+
+    ITEM_NONE,
+};
+
+// 0x89ED8CA
+CONST_DATA u16 ShopList_Ch10B_0[] = {
+    ITEM_SWORD_IRON,
+    ITEM_SWORD_STEEL,
+    ITEM_BLADE_IRON,
+    ITEM_LANCE_IRON,
+    ITEM_LANCE_STEEL,
+    ITEM_LANCE_JAVELIN,
+    ITEM_AXE_IRON,
+    ITEM_AXE_STEEL,
+    ITEM_AXE_HANDAXE,
+    ITEM_BOW_IRON,
+    ITEM_BOW_STEEL,
+
+    ITEM_NONE,
+};
+
+// 0x89ED8E2
+CONST_DATA u16 ShopList_Ch10B_1[] = {
+    ITEM_ANIMA_FIRE,
+    ITEM_ANIMA_THUNDER,
+    ITEM_LIGHT_LIGHTNING,
+    ITEM_LIGHT_SHINE,
+    ITEM_STAFF_HEAL,
+    ITEM_STAFF_MEND,
+    ITEM_STAFF_RESTORE,
+    ITEM_STAFF_UNLOCK,
+    ITEM_VULNERARY,
+    ITEM_ANTITOXIN,
+    ITEM_TORCH,
+
+    ITEM_NONE,
+};
+
+// 0x89ED8FA
+CONST_DATA u16 ShopList_Ch12B_0[] = {
+    ITEM_ANIMA_FIRE,
+    ITEM_ANIMA_THUNDER,
+    ITEM_LIGHT_LIGHTNING,
+    ITEM_LIGHT_SHINE,
+    ITEM_STAFF_HEAL,
+    ITEM_STAFF_MEND,
+    ITEM_STAFF_RESTORE,
+    ITEM_VULNERARY,
+    ITEM_ELIXIR,
+    ITEM_PUREWATER,
+    ITEM_ANTITOXIN,
+
+    ITEM_NONE,
+};
+
+// 0x89ED912
+CONST_DATA u16 ShopList_Ch14B_0[] = {
+    ITEM_BLADE_STEEL,
+    ITEM_BLADE_SILVER,
+    ITEM_SWORD_KILLER,
+    ITEM_LANCE_KILLER,
+    ITEM_AXE_BATTLEAXE,
+    ITEM_AXE_KILLER,
+    ITEM_BOW_KILLER,
+    ITEM_STAFF_BARRIER,
+    ITEM_STAFF_PHYSIC,
+    ITEM_LOCKPICK,
+    ITEM_HEROCREST,
+    ITEM_KNIGHTCREST,
+    ITEM_ORIONSBOLT,
+    ITEM_ELYSIANWHIP,
+    ITEM_GUIDINGRING,
+    ITEM_OCEANSEAL,
+
+    ITEM_NONE,
+};
+
+// 0x89ED934
+CONST_DATA u16 ShopList_Ch15B_0[] = {
+    ITEM_ANIMA_THUNDER,
+    ITEM_ANIMA_ELFIRE,
+    ITEM_LIGHT_SHINE,
+    ITEM_LIGHT_DIVINE,
+    ITEM_DARK_FLUX,
+    ITEM_STAFF_HEAL,
+    ITEM_STAFF_MEND,
+    ITEM_STAFF_RESTORE,
+    ITEM_VULNERARY,
+    ITEM_ELIXIR,
+    ITEM_PUREWATER,
+    ITEM_ANTITOXIN,
+
+    ITEM_NONE,
+};
+
+// 0x89ED94E
+CONST_DATA u16 ShopList_Ch17B_0[] = {
+    ITEM_ANIMA_THUNDER,
+    ITEM_ANIMA_ELFIRE,
+    ITEM_LIGHT_SHINE,
+    ITEM_LIGHT_DIVINE,
+    ITEM_DARK_FLUX,
+    ITEM_DARK_NOSFERATU,
+    ITEM_STAFF_HEAL,
+    ITEM_STAFF_MEND,
+    ITEM_STAFF_RESTORE,
+    ITEM_ELIXIR,
+    ITEM_PUREWATER,
+    ITEM_ANTITOXIN,
+
+    ITEM_NONE,
+};
+
+// 0x89ED968
+CONST_DATA u16 ShopList_Ch17B_1[] = {
+    ITEM_SWORD_IRON,
+    ITEM_SWORD_STEEL,
+    ITEM_SWORD_LANCEREAVER,
+    ITEM_SWORD_KILLER,
+    ITEM_LANCE_IRON,
+    ITEM_LANCE_STEEL,
+    ITEM_LANCE_AXEREAVER,
+    ITEM_LANCE_KILLER,
+    ITEM_LANCE_JAVELIN,
+    ITEM_AXE_IRON,
+    ITEM_AXE_STEEL,
+    ITEM_AXE_SWORDREAVER,
+    ITEM_AXE_KILLER,
+    ITEM_AXE_HANDAXE,
+    ITEM_BOW_IRON,
+    ITEM_BOW_STEEL,
+    ITEM_BOW_KILLER,
+
+    ITEM_NONE,
+};
+
+// 0x89ED98C
+CONST_DATA u16 ShopList_Ch19B_0[] = {
+    ITEM_STAFF_BARRIER,
+    ITEM_STAFF_PHYSIC,
+    ITEM_HEROCREST,
+    ITEM_KNIGHTCREST,
+    ITEM_ORIONSBOLT,
+    ITEM_ELYSIANWHIP,
+    ITEM_GUIDINGRING,
+    ITEM_OCEANSEAL,
+
+    ITEM_NONE,
+};
+
+// 0x89ED99E
+CONST_DATA u16 ShopList_Tower1_0[] = {
+    ITEM_SWORD_WINDSWORD,
+
+    ITEM_NONE,
+};
+
+// 0x89ED9A2
+CONST_DATA u16 ShopList_Tower1_1[] = {
+    ITEM_OCEANSEAL,
+
+    ITEM_NONE,
+};

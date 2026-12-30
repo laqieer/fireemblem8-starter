@@ -1,0 +1,1527 @@
+{
+  "$schema": "expansion-localization-registry-v1",
+  "messages": [
+    {
+      "id": 0,
+      "key": "framework.title",
+      "status": "active",
+      "surface": "framework_generic",
+      "max_width": 32,
+      "max_decoded_bytes": 48
+    },
+    {
+      "id": 1,
+      "key": "framework.version_label",
+      "status": "active",
+      "surface": "framework_generic",
+      "max_width": 16,
+      "max_decoded_bytes": 24
+    },
+    {
+      "id": 2,
+      "key": "framework.build_label",
+      "status": "active",
+      "surface": "framework_generic",
+      "max_width": 16,
+      "max_decoded_bytes": 24
+    },
+    {
+      "id": 3,
+      "key": "framework.locale_label",
+      "status": "active",
+      "surface": "framework_generic",
+      "max_width": 16,
+      "max_decoded_bytes": 24
+    },
+    {
+      "id": 4,
+      "key": "framework.missing_text",
+      "status": "active",
+      "surface": "framework_generic",
+      "max_width": 24,
+      "max_decoded_bytes": 32
+    },
+    {
+      "id": 5,
+      "key": "framework.locale_name.en",
+      "status": "active",
+      "surface": "locale_name",
+      "max_width": 16,
+      "max_decoded_bytes": 24
+    },
+    {
+      "id": 6,
+      "key": "__reserved_sprint1_placeholder__",
+      "status": "tombstone",
+      "notes": "Retired sprint-1 draft placeholder label; ID permanently reserved, never reused."
+    },
+    {
+      "id": 7,
+      "key": "framework.locale_name.qps_ploc",
+      "status": "active",
+      "surface": "locale_name",
+      "max_width": 24,
+      "max_decoded_bytes": 32
+    },
+    {
+      "id": 8,
+      "key": "debug.diagnostics_header",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 24,
+      "max_decoded_bytes": 32
+    },
+    {
+      "id": 9,
+      "key": "debug.catalog_stats_label",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 24,
+      "max_decoded_bytes": 32
+    },
+    {
+      "id": 10,
+      "key": "debug.sample_placeholder_pair",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 32,
+      "max_decoded_bytes": 40
+    },
+    {
+      "id": 11,
+      "key": "debug.sample_two_line",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 24,
+      "max_decoded_bytes": 40
+    },
+    {
+      "id": 12,
+      "key": "language.selector_title",
+      "status": "active",
+      "surface": "framework_generic",
+      "max_width": 32,
+      "max_decoded_bytes": 48
+    },
+    {
+      "id": 13,
+      "key": "language.settings_label",
+      "status": "active",
+      "surface": "framework_generic",
+      "max_width": 16,
+      "max_decoded_bytes": 24
+    },
+    {
+      "id": 14,
+      "key": "language.settings_help",
+      "status": "active",
+      "surface": "framework_generic",
+      "max_width": 32,
+      "max_decoded_bytes": 48
+    },
+    {
+      "id": 15,
+      "key": "framework.back",
+      "status": "active",
+      "surface": "framework_generic",
+      "max_width": 16,
+      "max_decoded_bytes": 24
+    },
+    {
+      "id": 16,
+      "key": "save_compat.menu_erase_all",
+      "status": "active",
+      "surface": "framework_generic",
+      "max_width": 32,
+      "max_decoded_bytes": 48
+    },
+    {
+      "id": 17,
+      "key": "debug.action.fastboot_ch2",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 32,
+      "max_decoded_bytes": 64
+    },
+    {
+      "id": 18,
+      "key": "debug.action.weather",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 16,
+      "max_decoded_bytes": 24
+    },
+    {
+      "id": 19,
+      "key": "debug.action.fog",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 16,
+      "max_decoded_bytes": 24
+    },
+    {
+      "id": 20,
+      "key": "debug.action.fastboot_ch4prep",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 32,
+      "max_decoded_bytes": 64
+    },
+    {
+      "id": 21,
+      "key": "debug.action.unit_inspect",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 24,
+      "max_decoded_bytes": 40
+    },
+    {
+      "id": 22,
+      "key": "debug.action.convoy_inspect",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 24,
+      "max_decoded_bytes": 40
+    },
+    {
+      "id": 23,
+      "key": "debug.action.flag_chapter",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 24,
+      "max_decoded_bytes": 40
+    },
+    {
+      "id": 24,
+      "key": "debug.action.rng_inspect",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 24,
+      "max_decoded_bytes": 40
+    },
+    {
+      "id": 25,
+      "key": "debug.action.save_state",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 24,
+      "max_decoded_bytes": 40
+    },
+    {
+      "id": 26,
+      "key": "framework.locale_short_name.en",
+      "status": "active",
+      "surface": "locale_name",
+      "max_width": 8,
+      "max_decoded_bytes": 8
+    },
+    {
+      "id": 27,
+      "key": "framework.locale_short_name.qps_ploc",
+      "status": "active",
+      "surface": "locale_name",
+      "max_width": 8,
+      "max_decoded_bytes": 8
+    },
+    {
+      "id": 28,
+      "key": "language.settings_more",
+      "status": "active",
+      "surface": "framework_generic",
+      "max_width": 10,
+      "max_decoded_bytes": 16
+    },
+    {
+      "id": 29,
+      "key": "framework.locale_name.ja",
+      "status": "active",
+      "surface": "locale_name",
+      "max_width": 20,
+      "max_decoded_bytes": 32
+    },
+    {
+      "id": 30,
+      "key": "framework.locale_name.zh_hans",
+      "status": "active",
+      "surface": "locale_name",
+      "max_width": 32,
+      "max_decoded_bytes": 40
+    },
+    {
+      "id": 31,
+      "key": "framework.locale_short_name.ja",
+      "status": "active",
+      "surface": "locale_name",
+      "max_width": 8,
+      "max_decoded_bytes": 8
+    },
+    {
+      "id": 32,
+      "key": "framework.locale_short_name.zh_hans",
+      "status": "active",
+      "surface": "locale_name",
+      "max_width": 8,
+      "max_decoded_bytes": 8
+    },
+    {
+      "id": 33,
+      "key": "raw_surface.unit_action.summon",
+      "status": "active",
+      "surface": "framework_generic",
+      "max_width": 16,
+      "max_decoded_bytes": 24,
+      "notes": "Modern semantic adapter for the summon command; Japanese and Chinese use authorized regional raw-source semantics, with FE8J's full-width indent normalized to catalog-safe ASCII space."
+    },
+    {
+      "id": 34,
+      "key": "raw_surface.unit_action.call_monster",
+      "status": "active",
+      "surface": "framework_generic",
+      "max_width": 16,
+      "max_decoded_bytes": 24,
+      "notes": "Modern semantic adapter for the demon call command that shares FE8U message ID 0x0693 with summon; FE8J's full-width indent is normalized to catalog-safe ASCII space."
+    },
+    {
+      "id": 35,
+      "key": "raw_surface.class_change.option_1",
+      "status": "active",
+      "surface": "framework_generic",
+      "max_width": 16,
+      "max_decoded_bytes": 24,
+      "notes": "Semantic provider for the first promotion-choice raw initializer; modern rendering uses the localized promoted class name instead."
+    },
+    {
+      "id": 36,
+      "key": "raw_surface.class_change.option_2",
+      "status": "active",
+      "surface": "framework_generic",
+      "max_width": 16,
+      "max_decoded_bytes": 24,
+      "notes": "Semantic provider for the second promotion-choice raw initializer; modern rendering uses the localized promoted class name instead."
+    },
+    {
+      "id": 37,
+      "key": "raw_surface.class_change.option_3",
+      "status": "active",
+      "surface": "framework_generic",
+      "max_width": 16,
+      "max_decoded_bytes": 24,
+      "notes": "Semantic provider for the third promotion-choice raw initializer; modern rendering uses the localized promoted class name instead."
+    },
+    {
+      "id": 38,
+      "key": "raw_surface.diagnostic.build_timestamp",
+      "status": "active",
+      "surface": "debug_overlay",
+      "pseudo_policy": "preserve",
+      "max_width": 32,
+      "max_decoded_bytes": 32,
+      "notes": "Locale-neutral executable identity. Every runtime locale duplicates the current gBuildDateTime string; regional raw timestamps remain source provenance only."
+    },
+    {
+      "id": 39,
+      "key": "sio.transfer.sending",
+      "status": "active",
+      "surface": "framework_generic",
+      "max_width": 48,
+      "max_decoded_bytes": 80,
+      "pseudo_policy": "compact"
+    },
+    {
+      "id": 40,
+      "key": "sio.transfer.receiving",
+      "status": "active",
+      "surface": "framework_generic",
+      "max_width": 48,
+      "max_decoded_bytes": 80,
+      "pseudo_policy": "compact"
+    },
+    {
+      "id": 41,
+      "key": "debug.confirm.heal_full",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 48,
+      "max_decoded_bytes": 80
+    },
+    {
+      "id": 42,
+      "key": "debug.confirm.add_item",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 48,
+      "max_decoded_bytes": 80
+    },
+    {
+      "id": 43,
+      "key": "debug.confirm.toggle_flag",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 48,
+      "max_decoded_bytes": 80
+    },
+    {
+      "id": 44,
+      "key": "debug.confirm.reseed",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 48,
+      "max_decoded_bytes": 80
+    },
+    {
+      "id": 45,
+      "key": "debug.status.hub",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 48,
+      "max_decoded_bytes": 80
+    },
+    {
+      "id": 46,
+      "key": "debug.status.hub_error",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 48,
+      "max_decoded_bytes": 80
+    },
+    {
+      "id": 47,
+      "key": "debug.status.unit_hp",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 48,
+      "max_decoded_bytes": 80
+    },
+    {
+      "id": 48,
+      "key": "debug.status.unit_unavailable",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 48,
+      "max_decoded_bytes": 80
+    },
+    {
+      "id": 49,
+      "key": "debug.status.convoy",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 48,
+      "max_decoded_bytes": 80
+    },
+    {
+      "id": 50,
+      "key": "debug.status.chapter",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 48,
+      "max_decoded_bytes": 80
+    },
+    {
+      "id": 51,
+      "key": "debug.status.flag",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 48,
+      "max_decoded_bytes": 80
+    },
+    {
+      "id": 52,
+      "key": "debug.status.rng_seed",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 48,
+      "max_decoded_bytes": 80
+    },
+    {
+      "id": 53,
+      "key": "debug.status.save_state",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 48,
+      "max_decoded_bytes": 80
+    },
+    {
+      "id": 54,
+      "key": "framework.locale_name.fr",
+      "status": "active",
+      "surface": "locale_name",
+      "max_width": 24,
+      "max_decoded_bytes": 32
+    },
+    {
+      "id": 55,
+      "key": "framework.locale_name.de",
+      "status": "active",
+      "surface": "locale_name",
+      "max_width": 24,
+      "max_decoded_bytes": 32
+    },
+    {
+      "id": 56,
+      "key": "framework.locale_name.es",
+      "status": "active",
+      "surface": "locale_name",
+      "max_width": 24,
+      "max_decoded_bytes": 32
+    },
+    {
+      "id": 57,
+      "key": "framework.locale_name.it",
+      "status": "active",
+      "surface": "locale_name",
+      "max_width": 24,
+      "max_decoded_bytes": 32
+    },
+    {
+      "id": 58,
+      "key": "framework.locale_short_name.fr",
+      "status": "active",
+      "surface": "locale_name",
+      "max_width": 8,
+      "max_decoded_bytes": 8,
+      "pseudo_policy": "preserve"
+    },
+    {
+      "id": 59,
+      "key": "framework.locale_short_name.de",
+      "status": "active",
+      "surface": "locale_name",
+      "max_width": 8,
+      "max_decoded_bytes": 8,
+      "pseudo_policy": "preserve"
+    },
+    {
+      "id": 60,
+      "key": "framework.locale_short_name.es",
+      "status": "active",
+      "surface": "locale_name",
+      "max_width": 8,
+      "max_decoded_bytes": 8,
+      "pseudo_policy": "preserve"
+    },
+    {
+      "id": 61,
+      "key": "framework.locale_short_name.it",
+      "status": "active",
+      "surface": "locale_name",
+      "max_width": 8,
+      "max_decoded_bytes": 8,
+      "pseudo_policy": "preserve"
+    },
+    {
+      "id": 62,
+      "key": "ui.presentation.chapter_title_default",
+      "status": "active",
+      "surface": "framework_generic",
+      "max_width": 20,
+      "max_decoded_bytes": 32,
+      "pseudo_policy": "preserve",
+      "notes": "Issue #43 typed chapter-title manifest fallback label."
+    },
+    {
+      "id": 63,
+      "key": "debug.unit.edit_hp",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 32,
+      "max_decoded_bytes": 48
+    },
+    {
+      "id": 64,
+      "key": "debug.unit.edit_stats",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 32,
+      "max_decoded_bytes": 48
+    },
+    {
+      "id": 65,
+      "key": "debug.unit.edit_ai",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 32,
+      "max_decoded_bytes": 48
+    },
+    {
+      "id": 66,
+      "key": "debug.unit.clear_status",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 48,
+      "max_decoded_bytes": 80
+    },
+    {
+      "id": 67,
+      "key": "debug.unit.identity",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 32,
+      "max_decoded_bytes": 48
+    },
+    {
+      "id": 68,
+      "key": "debug.unit.state",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 24,
+      "max_decoded_bytes": 40
+    },
+    {
+      "id": 69,
+      "key": "debug.unit.current_hp",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 32,
+      "max_decoded_bytes": 48
+    },
+    {
+      "id": 70,
+      "key": "debug.unit.max_hp",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 24,
+      "max_decoded_bytes": 40
+    },
+    {
+      "id": 71,
+      "key": "debug.unit.power",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 24,
+      "max_decoded_bytes": 40
+    },
+    {
+      "id": 72,
+      "key": "debug.unit.skill",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 24,
+      "max_decoded_bytes": 40
+    },
+    {
+      "id": 73,
+      "key": "debug.unit.speed",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 24,
+      "max_decoded_bytes": 40
+    },
+    {
+      "id": 74,
+      "key": "debug.unit.defense",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 24,
+      "max_decoded_bytes": 40
+    },
+    {
+      "id": 75,
+      "key": "debug.unit.resistance",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 32,
+      "max_decoded_bytes": 48
+    },
+    {
+      "id": 76,
+      "key": "debug.unit.luck",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 24,
+      "max_decoded_bytes": 40
+    },
+    {
+      "id": 77,
+      "key": "debug.unit.ai_a",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 16,
+      "max_decoded_bytes": 24
+    },
+    {
+      "id": 78,
+      "key": "debug.unit.ai_b",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 16,
+      "max_decoded_bytes": 24
+    },
+    {
+      "id": 79,
+      "key": "debug.action.music_preview",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 24,
+      "max_decoded_bytes": 40,
+      "notes": "Issue #126 bounded debugtools music-preview action."
+    },
+    {
+      "id": 80,
+      "key": "autoplay.charge.label",
+      "status": "active",
+      "surface": "framework_generic",
+      "max_width": 8,
+      "max_decoded_bytes": 24,
+      "pseudo_policy": "compact",
+      "notes": "Issue #87 one-phase blue delegation map-menu label."
+    },
+    {
+      "id": 81,
+      "key": "autoplay.charge.help",
+      "status": "active",
+      "surface": "framework_generic",
+      "max_width": 64,
+      "max_decoded_bytes": 96,
+      "pseudo_policy": "compact",
+      "notes": "Issue #87 one-phase blue delegation map-menu help."
+    },
+    {
+      "id": 82,
+      "key": "debug.action.chapter_skirmish",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 32,
+      "max_decoded_bytes": 64
+    },
+    {
+      "id": 83,
+      "key": "debug.selector.chapter",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 16,
+      "max_decoded_bytes": 24
+    },
+    {
+      "id": 84,
+      "key": "debug.selector.skirmish",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 16,
+      "max_decoded_bytes": 24
+    },
+    {
+      "id": 85,
+      "key": "debug.selector.eirika",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 20,
+      "max_decoded_bytes": 24
+    },
+    {
+      "id": 86,
+      "key": "debug.selector.ephraim",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 20,
+      "max_decoded_bytes": 24
+    },
+    {
+      "id": 87,
+      "key": "debug.selector.unavailable",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 32,
+      "max_decoded_bytes": 48
+    },
+    {
+      "id": 88,
+      "key": "debug.view.state",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 24,
+      "max_decoded_bytes": 32,
+      "pseudo_policy": "compact"
+    },
+    {
+      "id": 89,
+      "key": "debug.view.engine",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 24,
+      "max_decoded_bytes": 32,
+      "pseudo_policy": "compact"
+    },
+    {
+      "id": 90,
+      "key": "debug.action.refresh",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 24,
+      "max_decoded_bytes": 32,
+      "pseudo_policy": "compact"
+    },
+    {
+      "id": 91,
+      "key": "debug.value.unavailable",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 16,
+      "max_decoded_bytes": 24,
+      "pseudo_policy": "compact"
+    },
+    {
+      "id": 92,
+      "key": "debug.field.context",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 16,
+      "max_decoded_bytes": 24,
+      "pseudo_policy": "compact"
+    },
+    {
+      "id": 93,
+      "key": "debug.field.clock",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 16,
+      "max_decoded_bytes": 24,
+      "pseudo_policy": "compact"
+    },
+    {
+      "id": 94,
+      "key": "debug.field.chapter",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 16,
+      "max_decoded_bytes": 24,
+      "pseudo_policy": "compact"
+    },
+    {
+      "id": 95,
+      "key": "debug.field.turn",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 16,
+      "max_decoded_bytes": 24,
+      "pseudo_policy": "compact"
+    },
+    {
+      "id": 96,
+      "key": "debug.field.phase",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 16,
+      "max_decoded_bytes": 24,
+      "pseudo_policy": "compact"
+    },
+    {
+      "id": 97,
+      "key": "debug.field.cursor",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 16,
+      "max_decoded_bytes": 24,
+      "pseudo_policy": "compact"
+    },
+    {
+      "id": 98,
+      "key": "debug.field.unit",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 16,
+      "max_decoded_bytes": 24,
+      "pseudo_policy": "compact"
+    },
+    {
+      "id": 99,
+      "key": "debug.field.character",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 16,
+      "max_decoded_bytes": 24,
+      "pseudo_policy": "compact"
+    },
+    {
+      "id": 100,
+      "key": "debug.field.class",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 16,
+      "max_decoded_bytes": 24,
+      "pseudo_policy": "compact"
+    },
+    {
+      "id": 101,
+      "key": "debug.field.hp",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 16,
+      "max_decoded_bytes": 24,
+      "pseudo_policy": "compact"
+    },
+    {
+      "id": 102,
+      "key": "debug.field.weather",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 16,
+      "max_decoded_bytes": 24,
+      "pseudo_policy": "compact"
+    },
+    {
+      "id": 103,
+      "key": "debug.field.fog",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 16,
+      "max_decoded_bytes": 24,
+      "pseudo_policy": "compact"
+    },
+    {
+      "id": 104,
+      "key": "debug.field.rng",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 16,
+      "max_decoded_bytes": 24,
+      "pseudo_policy": "compact"
+    },
+    {
+      "id": 105,
+      "key": "debug.field.proc_count",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 16,
+      "max_decoded_bytes": 24,
+      "pseudo_policy": "compact"
+    },
+    {
+      "id": 106,
+      "key": "debug.field.event",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 16,
+      "max_decoded_bytes": 24,
+      "pseudo_policy": "compact"
+    },
+    {
+      "id": 107,
+      "key": "debug.field.actions",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 16,
+      "max_decoded_bytes": 24,
+      "pseudo_policy": "compact"
+    },
+    {
+      "id": 108,
+      "key": "debug.field.log_retained",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 16,
+      "max_decoded_bytes": 24,
+      "pseudo_policy": "compact"
+    },
+    {
+      "id": 109,
+      "key": "debug.field.log_writes",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 16,
+      "max_decoded_bytes": 24,
+      "pseudo_policy": "compact"
+    },
+    {
+      "id": 110,
+      "key": "debug.field.log_last",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 20,
+      "max_decoded_bytes": 28,
+      "pseudo_policy": "compact"
+    },
+    {
+      "id": 111,
+      "key": "debug.field.assert_count",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 16,
+      "max_decoded_bytes": 24,
+      "pseudo_policy": "compact"
+    },
+    {
+      "id": 112,
+      "key": "debug.field.assert_last",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 20,
+      "max_decoded_bytes": 28,
+      "pseudo_policy": "compact"
+    },
+    {
+      "id": 113,
+      "key": "debug.value.context_title",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 16,
+      "max_decoded_bytes": 24,
+      "pseudo_policy": "compact"
+    },
+    {
+      "id": 114,
+      "key": "debug.value.context_map",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 16,
+      "max_decoded_bytes": 24,
+      "pseudo_policy": "compact"
+    },
+    {
+      "id": 115,
+      "key": "debug.value.context_prep",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 16,
+      "max_decoded_bytes": 24,
+      "pseudo_policy": "compact"
+    },
+    {
+      "id": 116,
+      "key": "debug.value.context_battle",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 16,
+      "max_decoded_bytes": 24,
+      "pseudo_policy": "compact"
+    },
+    {
+      "id": 117,
+      "key": "debug.value.phase_player",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 16,
+      "max_decoded_bytes": 24,
+      "pseudo_policy": "compact"
+    },
+    {
+      "id": 118,
+      "key": "debug.value.phase_enemy",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 16,
+      "max_decoded_bytes": 24,
+      "pseudo_policy": "compact"
+    },
+    {
+      "id": 119,
+      "key": "debug.value.phase_npc",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 16,
+      "max_decoded_bytes": 24,
+      "pseudo_policy": "compact"
+    },
+    {
+      "id": 120,
+      "key": "debug.value.phase_other",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 16,
+      "max_decoded_bytes": 24,
+      "pseudo_policy": "compact"
+    },
+    {
+      "id": 121,
+      "key": "debug.confirm.turn_increment",
+      "status": "active",
+      "emission": "debug_only",
+      "surface": "debug_overlay",
+      "max_width": 24,
+      "max_decoded_bytes": 40
+    },
+    {
+      "id": 122,
+      "key": "debug.confirm.turn_decrement",
+      "status": "active",
+      "emission": "debug_only",
+      "surface": "debug_overlay",
+      "max_width": 24,
+      "max_decoded_bytes": 40
+    },
+    {
+      "id": 123,
+      "key": "debug.confirm.red_computer",
+      "status": "active",
+      "emission": "debug_only",
+      "surface": "debug_overlay",
+      "max_width": 24,
+      "max_decoded_bytes": 40
+    },
+    {
+      "id": 124,
+      "key": "debug.confirm.red_blocked",
+      "status": "active",
+      "emission": "debug_only",
+      "surface": "debug_overlay",
+      "max_width": 24,
+      "max_decoded_bytes": 40
+    },
+    {
+      "id": 125,
+      "key": "debug.confirm.green_computer",
+      "status": "active",
+      "emission": "debug_only",
+      "surface": "debug_overlay",
+      "max_width": 24,
+      "max_decoded_bytes": 40
+    },
+    {
+      "id": 126,
+      "key": "debug.confirm.green_blocked",
+      "status": "active",
+      "emission": "debug_only",
+      "surface": "debug_overlay",
+      "max_width": 24,
+      "max_decoded_bytes": 40
+    },
+    {
+      "id": 127,
+      "key": "debug.status.turn",
+      "status": "active",
+      "emission": "debug_only",
+      "surface": "debug_overlay",
+      "max_width": 16,
+      "max_decoded_bytes": 24
+    },
+    {
+      "id": 128,
+      "key": "debug.mode.computer",
+      "status": "active",
+      "emission": "debug_only",
+      "surface": "debug_overlay",
+      "max_width": 16,
+      "max_decoded_bytes": 24
+    },
+    {
+      "id": 129,
+      "key": "debug.mode.blocked",
+      "status": "active",
+      "emission": "debug_only",
+      "surface": "debug_overlay",
+      "max_width": 16,
+      "max_decoded_bytes": 24
+    },
+    {
+      "id": 130,
+      "key": "debug.save_fixture.game0",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 18,
+      "max_decoded_bytes": 32
+    },
+    {
+      "id": 131,
+      "key": "debug.save_fixture.game1",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 18,
+      "max_decoded_bytes": 32
+    },
+    {
+      "id": 132,
+      "key": "debug.save_fixture.game2",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 18,
+      "max_decoded_bytes": 32
+    },
+    {
+      "id": 133,
+      "key": "debug.save_fixture.latest_suspend",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 18,
+      "max_decoded_bytes": 40
+    },
+    {
+      "id": 134,
+      "key": "debug.save_fixture.completion",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 14,
+      "max_decoded_bytes": 24
+    },
+    {
+      "id": 135,
+      "key": "debug.save_fixture.tactician",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 12,
+      "max_decoded_bytes": 24
+    },
+    {
+      "id": 136,
+      "key": "debug.save_fixture.keep",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 10,
+      "max_decoded_bytes": 20
+    },
+    {
+      "id": 137,
+      "key": "debug.save_fixture.marker",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 14,
+      "max_decoded_bytes": 20
+    },
+    {
+      "id": 138,
+      "key": "debug.save_fixture.arm",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 18,
+      "max_decoded_bytes": 40
+    },
+    {
+      "id": 139,
+      "key": "debug.save_fixture.continue",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 18,
+      "max_decoded_bytes": 40
+    },
+    {
+      "id": 140,
+      "key": "debug.save_fixture.preview",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 20,
+      "max_decoded_bytes": 32
+    },
+    {
+      "id": 141,
+      "key": "debug.save_fixture.title_only",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 20,
+      "max_decoded_bytes": 40
+    },
+    {
+      "id": 142,
+      "key": "debug.save_fixture.invalid",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 18,
+      "max_decoded_bytes": 32
+    },
+    {
+      "id": 143,
+      "key": "debug.save_fixture.blocked",
+      "status": "active",
+      "surface": "debug_overlay",
+      "max_width": 20,
+      "max_decoded_bytes": 32
+    },
+    {
+      "id": 144,
+      "key": "danger_overlay.label",
+      "status": "active",
+      "surface": "framework_generic",
+      "max_width": 8,
+      "max_decoded_bytes": 24,
+      "pseudo_policy": "compact",
+      "notes": "Issue #168 localized short map-menu label for issue #6 danger overlay."
+    },
+    {
+      "id": 145,
+      "key": "danger_overlay.help",
+      "status": "active",
+      "surface": "framework_generic",
+      "max_width": 64,
+      "max_decoded_bytes": 96,
+      "pseudo_policy": "compact",
+      "notes": "Issue #168 localized map-menu help for issue #6 danger overlay."
+    },
+    {
+      "id": 146,
+      "key": "debug.convoy.view_item",
+      "status": "active",
+      "emission": "debug_only",
+      "surface": "debug_overlay",
+      "max_width": 16,
+      "max_decoded_bytes": 24,
+      "pseudo_policy": "compact"
+    },
+    {
+      "id": 147,
+      "key": "debug.convoy.empty",
+      "status": "active",
+      "emission": "debug_only",
+      "surface": "debug_overlay",
+      "max_width": 16,
+      "max_decoded_bytes": 24,
+      "pseudo_policy": "compact"
+    },
+    {
+      "id": 148,
+      "key": "debug.ai.in_range",
+      "status": "active",
+      "emission": "debug_only",
+      "surface": "debug_overlay",
+      "max_width": 16,
+      "max_decoded_bytes": 24,
+      "pseudo_policy": "compact"
+    },
+    {
+      "id": 149,
+      "key": "debug.ai.standing",
+      "status": "active",
+      "emission": "debug_only",
+      "surface": "debug_overlay",
+      "max_width": 16,
+      "max_decoded_bytes": 24,
+      "pseudo_policy": "compact"
+    },
+    {
+      "id": 150,
+      "key": "debug.ai.do_nothing",
+      "status": "active",
+      "emission": "debug_only",
+      "surface": "debug_overlay",
+      "max_width": 16,
+      "max_decoded_bytes": 24,
+      "pseudo_policy": "compact"
+    },
+    {
+      "id": 151,
+      "key": "debug.ai.pursue",
+      "status": "active",
+      "emission": "debug_only",
+      "surface": "debug_overlay",
+      "max_width": 16,
+      "max_decoded_bytes": 24,
+      "pseudo_policy": "compact"
+    },
+    {
+      "id": 152,
+      "key": "debug.ai.never_move",
+      "status": "active",
+      "emission": "debug_only",
+      "surface": "debug_overlay",
+      "max_width": 16,
+      "max_decoded_bytes": 24,
+      "pseudo_policy": "compact"
+    },
+    {
+      "id": 153,
+      "key": "debug.ai.pillage",
+      "status": "active",
+      "emission": "debug_only",
+      "surface": "debug_overlay",
+      "max_width": 16,
+      "max_decoded_bytes": 24,
+      "pseudo_policy": "compact"
+    },
+    {
+      "id": 154,
+      "key": "debug.ai.escape",
+      "status": "active",
+      "emission": "debug_only",
+      "surface": "debug_overlay",
+      "max_width": 16,
+      "max_decoded_bytes": 24,
+      "pseudo_policy": "compact"
+    },
+    {
+      "id": 155,
+      "key": "debug.ai.walls",
+      "status": "active",
+      "emission": "debug_only",
+      "surface": "debug_overlay",
+      "max_width": 16,
+      "max_decoded_bytes": 24,
+      "pseudo_policy": "compact"
+    },
+    {
+      "id": 156,
+      "key": "debug.ai.guard",
+      "status": "active",
+      "emission": "debug_only",
+      "surface": "debug_overlay",
+      "max_width": 16,
+      "max_decoded_bytes": 24,
+      "pseudo_policy": "compact"
+    },
+    {
+      "id": 157,
+      "key": "debug.ai.custom",
+      "status": "active",
+      "emission": "debug_only",
+      "surface": "debug_overlay",
+      "max_width": 16,
+      "max_decoded_bytes": 24,
+      "pseudo_policy": "compact"
+    },
+    {
+      "id": 158,
+      "key": "debug.help.weather",
+      "status": "active",
+      "emission": "debug_only",
+      "surface": "debug_overlay",
+      "max_width": 64,
+      "max_decoded_bytes": 96,
+      "pseudo_policy": "compact"
+    },
+    {
+      "id": 159,
+      "key": "debug.help.fog",
+      "status": "active",
+      "emission": "debug_only",
+      "surface": "debug_overlay",
+      "max_width": 64,
+      "max_decoded_bytes": 96,
+      "pseudo_policy": "compact"
+    },
+    {
+      "id": 160,
+      "key": "debug.help.unit_root",
+      "status": "active",
+      "emission": "debug_only",
+      "surface": "debug_overlay",
+      "max_width": 64,
+      "max_decoded_bytes": 96,
+      "pseudo_policy": "compact"
+    },
+    {
+      "id": 161,
+      "key": "debug.help.unit_edit",
+      "status": "active",
+      "emission": "debug_only",
+      "surface": "debug_overlay",
+      "max_width": 64,
+      "max_decoded_bytes": 96,
+      "pseudo_policy": "compact"
+    },
+    {
+      "id": 162,
+      "key": "debug.help.convoy_add",
+      "status": "active",
+      "emission": "debug_only",
+      "surface": "debug_overlay",
+      "max_width": 64,
+      "max_decoded_bytes": 96,
+      "pseudo_policy": "compact"
+    },
+    {
+      "id": 163,
+      "key": "debug.help.convoy_view",
+      "status": "active",
+      "emission": "debug_only",
+      "surface": "debug_overlay",
+      "max_width": 64,
+      "max_decoded_bytes": 96,
+      "pseudo_policy": "compact"
+    },
+    {
+      "id": 164,
+      "key": "debug.help.flag_toggle",
+      "status": "active",
+      "emission": "debug_only",
+      "surface": "debug_overlay",
+      "max_width": 64,
+      "max_decoded_bytes": 96,
+      "pseudo_policy": "compact"
+    },
+    {
+      "id": 165,
+      "key": "debug.help.flag_turn",
+      "status": "active",
+      "emission": "debug_only",
+      "surface": "debug_overlay",
+      "max_width": 64,
+      "max_decoded_bytes": 96,
+      "pseudo_policy": "compact"
+    },
+    {
+      "id": 166,
+      "key": "debug.help.flag_faction",
+      "status": "active",
+      "emission": "debug_only",
+      "surface": "debug_overlay",
+      "max_width": 64,
+      "max_decoded_bytes": 96,
+      "pseudo_policy": "compact"
+    },
+    {
+      "id": 167,
+      "key": "debug.help.back",
+      "status": "active",
+      "emission": "debug_only",
+      "surface": "debug_overlay",
+      "max_width": 64,
+      "max_decoded_bytes": 96,
+      "pseudo_policy": "compact"
+    },
+    {
+      "id": 168,
+      "key": "debug.unit.character",
+      "status": "active",
+      "emission": "debug_only",
+      "surface": "debug_overlay",
+      "max_width": 16,
+      "max_decoded_bytes": 24,
+      "pseudo_policy": "compact"
+    },
+    {
+      "id": 169,
+      "key": "debug.unit.class",
+      "status": "active",
+      "emission": "debug_only",
+      "surface": "debug_overlay",
+      "max_width": 16,
+      "max_decoded_bytes": 24,
+      "pseudo_policy": "compact"
+    },
+    {
+      "id": 170,
+      "key": "debug.help.rng",
+      "status": "active",
+      "emission": "debug_only",
+      "surface": "debug_overlay",
+      "max_width": 32,
+      "max_decoded_bytes": 96,
+      "pseudo_policy": "compact"
+    },
+    {
+      "id": 171,
+      "key": "debug.help.save_state",
+      "status": "active",
+      "emission": "debug_only",
+      "surface": "debug_overlay",
+      "max_width": 32,
+      "max_decoded_bytes": 96,
+      "pseudo_policy": "compact"
+    },
+    {
+      "id": 172,
+      "key": "debug.help.music",
+      "status": "active",
+      "emission": "debug_only",
+      "surface": "debug_overlay",
+      "max_width": 32,
+      "max_decoded_bytes": 96,
+      "pseudo_policy": "compact"
+    },
+    {
+      "id": 173,
+      "key": "debug.action.unit_stat_editor",
+      "status": "active",
+      "emission": "debug_only",
+      "surface": "debug_overlay",
+      "max_width": 24,
+      "max_decoded_bytes": 40,
+      "pseudo_policy": "compact"
+    },
+    {
+      "id": 174,
+      "key": "debug.action.face_viewer",
+      "status": "active",
+      "emission": "debug_only",
+      "surface": "debug_overlay",
+      "max_width": 24,
+      "max_decoded_bytes": 40,
+      "pseudo_policy": "compact"
+    }
+  ]
+}

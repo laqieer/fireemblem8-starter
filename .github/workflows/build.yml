@@ -1,0 +1,80 @@
+name: Build
+
+on:
+  push:
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
+  pull_request:
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
+  workflow_dispatch:
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build ROM
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends \
+            gcc-arm-none-eabi \
+            binutils-arm-none-eabi \
+            libnewlib-arm-none-eabi \
+            g++ \
+            make \
+            libpng-dev \
+            pkg-config \
+            python3 \
+            ccache
+
+      - name: Cache ccache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ccache
+          key: ccache-${{ runner.os }}-${{ hashFiles('config.mk', 'modern.mk') }}-${{ github.sha }}
+          restore-keys: |
+            ccache-${{ runner.os }}-${{ hashFiles('config.mk', 'modern.mk') }}-
+            ccache-${{ runner.os }}-
+
+      - name: Cache host build tools
+        uses: actions/cache@v4
+        with:
+          path: |
+            tools/aif2pcm/aif2pcm
+            tools/bin2c/bin2c
+            tools/gbagfx/gbagfx
+            tools/jsonproc/jsonproc
+            tools/mid2agb/mid2agb
+            tools/preproc/preproc
+            tools/scaninc/scaninc
+            tools/textencode/textencode
+          key: tools-${{ runner.os }}-${{ hashFiles('tools/**') }}
+
+      - name: Cache battle animation packing
+        uses: actions/cache@v4
+        with:
+          path: |
+            banim/data_banim.o
+            banim/data_banim.o.sym.o
+            banim/*.o
+            banim/*.bin
+            banim/*.lz
+          key: banim-${{ runner.os }}-${{ hashFiles('banim/**', 'linker_script_banim.txt', 'scripts/arm_compressing_linker.py', 'scripts/compressor.py', 'assets/banim/**') }}
+
+      - name: Build and verify ROM
+        run: make check -j"$(nproc)"
