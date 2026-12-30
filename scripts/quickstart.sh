@@ -58,7 +58,7 @@ install_deps() {
   fi
 
   if have_cmd apt-get; then
-    local pkgs=(build-essential gcc-arm-none-eabi binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev pkg-config python3 ccache)
+    local pkgs=(build-essential gcc-arm-none-eabi binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev pkg-config python3 python3-numpy python3-pil ccache)
     if (( INSTALL_DEBUG_TOOLS == 1 )); then
       pkgs+=(mgba-sdl gdb-multiarch)
     fi
@@ -66,7 +66,7 @@ install_deps() {
     ${sudo_cmd} apt-get update -qq
     ${sudo_cmd} apt-get install -y "${pkgs[@]}"
   elif have_cmd pacman; then
-    local pkgs=(base-devel arm-none-eabi-gcc arm-none-eabi-binutils arm-none-eabi-newlib libpng pkgconf python ccache)
+    local pkgs=(base-devel arm-none-eabi-gcc arm-none-eabi-binutils arm-none-eabi-newlib libpng pkgconf python python-numpy python-pillow ccache)
     if (( INSTALL_DEBUG_TOOLS == 1 )); then
       pkgs+=(mgba-sdl arm-none-eabi-gdb)
     fi
@@ -76,15 +76,16 @@ install_deps() {
     echo "[+] Installing dependencies via Homebrew..."
     brew install libpng pkg-config python ccache
     brew install --cask gcc-arm-embedded || brew install arm-none-eabi-gcc
+    pip3 install --user numpy pillow || true
     if (( INSTALL_DEBUG_TOOLS == 1 )); then
       brew install mgba arm-none-eabi-gdb || true
     fi
   else
-    echo "[!] Unsupported package manager. Install manually: arm-none-eabi-gcc, arm-none-eabi-binutils, newlib, g++, make, libpng-dev, pkg-config, python3." >&2
+    echo "[!] Unsupported package manager. Install manually: arm-none-eabi-gcc, arm-none-eabi-binutils, newlib, g++, make, libpng-dev, pkg-config, python3, numpy, pillow." >&2
   fi
 }
 
-if ! have_cmd arm-none-eabi-gcc || ! have_cmd g++ || ! have_cmd python3 || ! pkg-config --exists libpng 2>/dev/null; then
+if ! have_cmd arm-none-eabi-gcc || ! have_cmd g++ || ! have_cmd python3 || ! python3 -c 'import numpy, PIL' 2>/dev/null || ! pkg-config --exists libpng 2>/dev/null; then
   install_deps
 elif (( INSTALL_DEBUG_TOOLS == 1 )); then
   install_deps

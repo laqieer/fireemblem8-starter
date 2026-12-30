@@ -13,7 +13,7 @@
    git clone <あなたのリポジトリURL>
    cd <リポジトリディレクトリ>
    ```
-2. ビルド依存関係（`arm-none-eabi-gcc`・`libpng`・`python3`・`g++`・`make`）をインストールして初回ビルドを実行します：
+2. ビルド依存関係（`arm-none-eabi-gcc`・`libpng`・`python3`・`numpy`・`pillow`・`g++`・`make`）をインストールして初回ビルドを実行します：
    ```bash
    ./scripts/quickstart.sh
    ```

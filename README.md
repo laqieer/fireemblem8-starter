@@ -13,7 +13,7 @@ A lightweight, ready-to-build **Fire Emblem 8 (GBA)** game project template deri
    git clone <your-repo-url>
    cd <your-repo-dir>
    ```
-2. Install build dependencies (`arm-none-eabi-gcc`, `libpng`, `python3`, `g++`, `make`) and run the first build:
+2. Install build dependencies (`arm-none-eabi-gcc`, `libpng`, `python3`, `numpy`, `pillow`, `g++`, `make`) and run the first build:
    ```bash
    ./scripts/quickstart.sh
    ```

@@ -13,7 +13,7 @@
    git clone <你的仓库地址>
    cd <你的仓库目录>
    ```
-2. 安装必要构建依赖（`arm-none-eabi-gcc`、`libpng`、`python3`、`g++`、`make`）并完成首次构建：
+2. 安装必要构建依赖（`arm-none-eabi-gcc`、`libpng`、`python3`、`numpy`、`pillow`、`g++`、`make`）并完成首次构建：
    ```bash
    ./scripts/quickstart.sh
    ```
